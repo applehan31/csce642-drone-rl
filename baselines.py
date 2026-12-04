@@ -103,6 +103,63 @@ class ResidualAPF(gym.Wrapper):
         return self._obs, r, term, trunc, info
 
 
+class ResidualPID(gym.Wrapper):
+    """Residual RL on top of the straight-line PID baseline (Stage 1):
+    executed action = clip(PID(obs) + scale * policy_action, -1, 1). Same idea as ResidualAPF."""
+
+    def __init__(self, env, scale=0.5):
+        super().__init__(env)
+        self.scale = scale
+        self.pid = PIDStraightLine()
+        self._obs = None
+
+    def reset(self, **kwargs):
+        self._obs, info = self.env.reset(**kwargs)
+        return self._obs, info
+
+    def step(self, action):
+        a = np.clip(self.pid(self._obs) + self.scale * np.asarray(action, dtype=np.float32), -1.0, 1.0)
+        self._obs, r, term, trunc, info = self.env.step(a)
+        return self._obs, r, term, trunc, info
+
+
+class FrameStack(gym.Wrapper):
+    """Observation = the last k observations concatenated (oldest first, newest last); at reset the first
+    observation is repeated k times. Lets a memoryless policy infer a held gust from the recent motion.
+    Must be the outermost wrapper: the residual wrappers below it keep using the single current observation."""
+
+    def __init__(self, env, k=4):
+        super().__init__(env)
+        self.k = int(k)
+        n = env.observation_space.shape[0]
+        self.observation_space = gym.spaces.Box(low=-np.inf, high=np.inf, shape=(self.k * n,), dtype=np.float32)
+        self._frames = []
+
+    def _stacked(self):
+        return np.concatenate(self._frames).astype(np.float32)
+
+    def reset(self, **kwargs):
+        obs, info = self.env.reset(**kwargs)
+        self._frames = [np.asarray(obs, dtype=np.float32)] * self.k
+        return self._stacked(), info
+
+    def step(self, action):
+        obs, r, term, trunc, info = self.env.step(action)
+        self._frames = self._frames[1:] + [np.asarray(obs, dtype=np.float32)]
+        return self._stacked(), r, term, trunc, info
+
+
+def wrap_env(env, residual=False, residual_pid=False, frame_stack=1):
+    """Apply the optional wrappers in the one valid order: residual (APF or PID) inside, frame stack outside."""
+    if residual:
+        env = ResidualAPF(env)
+    if residual_pid:
+        env = ResidualPID(env)
+    if frame_stack and frame_stack > 1:
+        env = FrameStack(env, frame_stack)
+    return env
+
+
 class RandomPolicy:
     def __init__(self, seed=0):
         self.rng = np.random.default_rng(seed)

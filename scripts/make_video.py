@@ -14,9 +14,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.animation import FFMpegWriter, FuncAnimation, PillowWriter
-from baselines import APF, PIDStraightLine, ResidualAPF
+from baselines import APF, PIDStraightLine, ResidualAPF, wrap_env
 from envs.goal_env import GoalAviary, VOL_LOW, VOL_HIGH, MARGIN, OBS_RADIUS, GOAL_RADIUS
-from evaluate import FINAL_SEED0, load_sb3_policy
+from evaluate import FINAL_SEED0, load_sb3_policy, run_config
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--run", required=True)
@@ -28,18 +28,21 @@ ap.add_argument("--gust-hold", type=int, default=1)
 ap.add_argument("--episodes", type=int, default=3)
 ap.add_argument("--scan", type=int, default=0, help="number of seeds to roll out before picking episodes")
 ap.add_argument("--seed0", type=int, default=FINAL_SEED0)
+ap.add_argument("--label", default=None, help="display name of the learned policy")
 ap.add_argument("--out", required=True)
 args = ap.parse_args()
+cfg = run_config(args.run)                       # wrappers the run was trained with (residual / frame stack)
+cfg["residual"] = cfg["residual"] or args.residual
 base = args.baseline or ("pid" if args.stage == 1 else "apf")
 base_name = base.upper()
-learned_name = "Residual PPO + APF" if args.residual else os.path.basename(os.path.normpath(args.run)).split("_")[0].upper()
+learned_name = args.label if args.label else "Residual PPO + APF" if args.residual else os.path.basename(os.path.normpath(args.run)).split("_")[0].upper()
 
-def make_env(residual):
+def make_env(learned):
     env = GoalAviary(wind_sigma=args.wind, gust_hold=args.gust_hold, n_obstacles=0 if args.stage == 1 else 3)
-    return ResidualAPF(env) if residual else env
+    return wrap_env(env, **cfg) if learned else env
 
 runners = {base_name: (make_env(False), PIDStraightLine() if base == "pid" else APF()),
-           learned_name: (make_env(args.residual), load_sb3_policy(args.run))}
+           learned_name: (make_env(True), load_sb3_policy(args.run))}
 
 def rollout(seed):
     """Run both policies on one seed; returns dict(start, goal, obstacles, traj={name: (xyz, cause)})."""

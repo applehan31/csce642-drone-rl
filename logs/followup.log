@@ -1,2 +1,86 @@
 12-03 22:47:54 === follow-up started (pid 42620) ===
 12-03 22:47:54 waiting for scripts/run_final.sh (logs/final_all.done)
+12-04 02:14:34 run_final.sh finished; starting follow-up
+12-04 02:14:34 step 1: train runs/ppo_stage1_wind0.05_seed0_2M (2000000 steps, n_envs=8)
+12-04 02:37:28 step 1: done  runs/ppo_stage1_wind0.05_seed0_2M  best success=0.60
+12-04 02:37:28 step 1: train runs/ppo_stage1_wind0.05_seed1_2M (2000000 steps, n_envs=8)
+12-04 03:04:39 step 1: done  runs/ppo_stage1_wind0.05_seed1_2M  best success=0.50
+12-04 03:04:39 step 1: train runs/ppo_stage1_wind0.05_seed2_2M (2000000 steps, n_envs=8)
+12-04 03:24:36 step 1: done  runs/ppo_stage1_wind0.05_seed2_2M  best success=0.80
+12-04 03:25:14 step 1: eval ppo_stage1_wind0.05_seed0_2M wind=0.065 noise=0.2 -> 0.03,0.87,0.1 (success,collision,timeout)
+12-04 03:25:18 step 1: eval ppo_stage1_wind0.05_seed0_2M wind=0.065 noise=0.0 -> 0.1,0.65,0.25 (success,collision,timeout)
+12-04 03:25:21 step 1: eval ppo_stage1_wind0.05_seed0_2M wind=0.0 noise=0.0 -> 0.68,0.0,0.32 (success,collision,timeout)
+12-04 03:25:23 step 1: eval ppo_stage1_wind0.05_seed0_2M wind=0.0 noise=0.2 -> 0.78,0.0,0.22 (success,collision,timeout)
+12-04 03:25:25 step 1: eval ppo_stage1_wind0.05_seed0_2M wind=0.05 noise=0.0 -> 0.39,0.28,0.33 (success,collision,timeout)
+12-04 03:25:27 step 1: eval ppo_stage1_wind0.05_seed0_2M wind=0.05 noise=0.2 -> 0.13,0.51,0.36 (success,collision,timeout)
+12-04 03:25:30 step 1: eval ppo_stage1_wind0.05_seed0_2M wind=0.04 noise=0.2 -> 0.22,0.33,0.45 (success,collision,timeout)
+12-04 03:25:31 step 1: eval ppo_stage1_wind0.05_seed0_2M wind=0.04 noise=0.0 -> 0.49,0.04,0.47 (success,collision,timeout)
+12-04 03:25:52 step 1: eval ppo_stage1_wind0.05_seed1_2M wind=0.0 noise=0.0 -> 0.83,0.0,0.17 (success,collision,timeout)
+12-04 03:26:01 step 1: eval ppo_stage1_wind0.05_seed1_2M wind=0.065 noise=0.2 -> 0.0,0.99,0.01 (success,collision,timeout)
+12-04 03:26:04 step 1: eval ppo_stage1_wind0.05_seed1_2M wind=0.0 noise=0.2 -> 0.24,0.51,0.25 (success,collision,timeout)
+12-04 03:26:05 step 1: eval ppo_stage1_wind0.05_seed1_2M wind=0.05 noise=0.2 -> 0.01,0.89,0.1 (success,collision,timeout)
+12-04 03:26:08 step 1: eval ppo_stage1_wind0.05_seed1_2M wind=0.065 noise=0.0 -> 0.1,0.73,0.17 (success,collision,timeout)
+12-04 03:26:09 step 1: eval ppo_stage1_wind0.05_seed1_2M wind=0.04 noise=0.2 -> 0.07,0.66,0.27 (success,collision,timeout)
+12-04 03:26:16 step 1: eval ppo_stage1_wind0.05_seed1_2M wind=0.05 noise=0.0 -> 0.22,0.34,0.44 (success,collision,timeout)
+12-04 03:26:17 step 1: eval ppo_stage1_wind0.05_seed1_2M wind=0.04 noise=0.0 -> 0.31,0.14,0.55 (success,collision,timeout)
+12-04 03:26:28 step 1: eval ppo_stage1_wind0.05_seed2_2M wind=0.0 noise=0.0 -> 0.85,0.0,0.15 (success,collision,timeout)
+12-04 03:26:45 step 1: eval ppo_stage1_wind0.05_seed2_2M wind=0.0 noise=0.2 -> 0.48,0.31,0.21 (success,collision,timeout)
+12-04 03:26:46 step 1: eval ppo_stage1_wind0.05_seed2_2M wind=0.065 noise=0.2 -> 0.0,0.95,0.05 (success,collision,timeout)
+12-04 03:26:49 step 1: eval ppo_stage1_wind0.05_seed2_2M wind=0.05 noise=0.2 -> 0.07,0.74,0.19 (success,collision,timeout)
+12-04 03:26:49 step 1: eval ppo_stage1_wind0.05_seed2_2M wind=0.04 noise=0.0 -> 0.71,0.08,0.21 (success,collision,timeout)
+12-04 03:26:49 step 1: eval ppo_stage1_wind0.05_seed2_2M wind=0.065 noise=0.0 -> 0.22,0.58,0.2 (success,collision,timeout)
+12-04 03:26:50 step 1: eval ppo_stage1_wind0.05_seed2_2M wind=0.05 noise=0.0 -> 0.55,0.21,0.24 (success,collision,timeout)
+12-04 03:26:51 step 1: eval ppo_stage1_wind0.05_seed2_2M wind=0.04 noise=0.2 -> 0.18,0.54,0.28 (success,collision,timeout)
+12-04 03:26:51 step 1: wrote results/stage1_eval_yonghee.csv (136 rows, 24 from the 2M runs)
+12-04 03:26:51 step 2: paired analysis
+[paired] consistency with results/stage2_eval_final.csv: 0 of 28 cells differ (OK, identical)
+[paired] wrote results/stage2_episodes.csv, results/stage2_paired.csv, results/stage2_paired.tex
+ train_wind  seed  wind_sigma  apf_success  residual_success  both_success  both_fail  apf_fail_res_success  apf_success_res_fail  mcnemar_exact_p
+       0.05     0       0.000          156               151           145         38                     6                    11          0.33231
+       0.05     0       0.040           94               105            84         85                    21                    10          0.07076
+       0.05     0       0.050           51                74            44        119                    30                     7          0.00019
+       0.05     0       0.065           19                36            16        161                    20                     3          0.00049
+       0.05     1       0.000          156               147           138         35                     9                    18          0.12208
+       0.05     1       0.040           94               104            81         83                    23                    13          0.13250
+       0.05     1       0.050           51                60            36        125                    24                    15          0.19959
+       0.05     1       0.065           19                22            10        169                    12                     9          0.66362
+       0.05     2       0.000          156               147           141         38                     6                    15          0.07835
+       0.05     2       0.040           94                97            81         90                    16                    13          0.71107
+       0.05     2       0.050           51                59            42        132                    17                     9          0.16864
+       0.05     2       0.065           19                20            12        173                     8                     7          1.00000
+       0.00     0       0.000          156               144           137         37                     7                    19          0.02896
+       0.00     0       0.040           94                85            67         88                    18                    27          0.23269
+       0.00     0       0.050           51                65            40        124                    25                    11          0.02882
+       0.00     0       0.065           19                24            14        171                    10                     5          0.30176
+       0.00     1       0.000          156               155           148         37                     7                     8          1.00000
+       0.00     1       0.040           94                97            82         91                    15                    12          0.70111
+       0.00     1       0.050           51                64            43        128                    21                     8          0.02412
+       0.00     1       0.065           19                22            13        172                     9                     6          0.60724
+       0.00     2       0.000          156               156           144         32                    12                    12          1.00000
+       0.00     2       0.040           94               102            78         82                    24                    16          0.26819
+       0.00     2       0.050           51                59            36        126                    23                    15          0.25588
+       0.00     2       0.065           19                21             8        168                    13                    11          0.83882
+12-04 03:29:30 step 3: figures
+[figures] wrote figures/learning_curves_stage1.pdf / .png
+[figures] wrote figures/learning_curves_stage2.pdf / .png
+[figures] wrote figures/success_vs_wind_stage1.pdf / .png
+[figures] wrote figures/success_vs_wind_stage2.pdf / .png
+[figures] wrote figures/failure_causes_stage2.pdf / .png
+[figures] wrote figures/obs_encoding_ablation.pdf / .png
+[figures] wrote figures/trajectory_apf_vs_residual.pdf / .png
+[figures] wrote results/tables.tex
+12-04 03:29:34 step 3: videos (Stage 1 model: runs/ppo_stage1_wind0.05_seed2_2M)
+stage 1 video model: runs/ppo_stage1_wind0.05_seed2_2M
+scanned 40 seeds: PPO success 20, PID success 29; learned-only wins 3, learned fails 20
+episode 1 (seed 20000): {'PID': ('timeout', '15.0s'), 'PPO': ('success', '5.1s')}
+episode 2 (seed 20002): {'PID': ('timeout', '15.0s'), 'PPO': ('success', '6.7s')}
+episode 3 (seed 20004): {'PID': ('success', '11.6s'), 'PPO': ('success', '8.7s')}
+episode 4 (seed 20001): {'PID': ('success', '3.9s'), 'PPO': ('timeout', '15.0s')}
+saved videos/final/stage1_pid_vs_ppo_wind0.05.mp4 (913 frames)
+scanned 40 seeds: Residual PPO + APF success 12, APF success 10; learned-only wins 5, learned fails 28
+episode 1 (seed 20005): {'APF': ('timeout', '15.0s'), 'Residual PPO + APF': ('success', '8.1s')}
+episode 2 (seed 20008): {'APF': ('obstacle', '2.3s'), 'Residual PPO + APF': ('success', '9.6s')}
+episode 3 (seed 20001): {'APF': ('success', '6.6s'), 'Residual PPO + APF': ('success', '6.6s')}
+episode 4 (seed 20000): {'APF': ('obstacle', '2.5s'), 'Residual PPO + APF': ('obstacle', '2.5s')}
+saved videos/final/stage2_apf_vs_residual_wind0.05.mp4 (569 frames)
+saved videos/final/stage2_3d_residual.mp4: seed 20001, outcome success, 100 frames

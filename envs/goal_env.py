@@ -105,6 +105,7 @@ class GoalAviary(VelocityAviary):
         self.goal = np.array([2.0, 2.0, 1.0])
         self.obstacles = np.zeros((0, 2))        # cylinder centres (x, y), set in reset()
         self.wind = np.zeros(3)
+        self.wind_max = None    # set by set_wind(): each episode then samples wind_sigma ~ U(0, wind_max)
         self.max_steps = int(EPISODE_SECONDS * ctrl_freq)
         self.ep_steps = 0
         self.d_prev = 0.0
@@ -141,6 +142,8 @@ class GoalAviary(VelocityAviary):
         self.INIT_XYZS = start.reshape(1, 3)
         if self.n_obstacles > 0:
             self.obstacles = self._sample_obstacles(start[:2], goal[:2])
+        if self.wind_max is not None:   # wind curriculum, second phase (training only)
+            self.wind_sigma = float(self.np_random.uniform(0.0, self.wind_max))
         self.wind = np.zeros(3)
         self.ep_steps = 0
         self.ctrl[0].reset()
@@ -171,6 +174,13 @@ class GoalAviary(VelocityAviary):
     def set_lat_min(self, lat_min):
         """Curriculum hook (called through VecEnv.env_method); takes effect at the next reset."""
         self.lat_min = float(lat_min)
+
+    def set_wind(self, sigma=None, wind_max=None):
+        """Wind-curriculum hook (VecEnv.env_method). sigma: fixed gust std from now on;
+        wind_max: sample the gust std uniformly from [0, wind_max] at every reset (None switches that off)."""
+        if sigma is not None:
+            self.wind_sigma = float(sigma)
+        self.wind_max = None if wind_max is None else float(wind_max)
 
     def step(self, action):
         # gust F ~ N(0, sigma^2 I) resampled every gust_hold control steps, held over all physics substeps (see _physics)

@@ -42,3 +42,30 @@ Written by the assistant while building `scripts/run_final.sh`. Each item is a c
   Test: exact two-sided binomial McNemar on the discordant episodes, one test per (model, wind); no pooling across
   seeds (the three seeds share episodes, so pooled counts would not be independent) and no multiple-comparison correction.
 - **Stage 1 video:** uses the wind-0.05 PPO model (500k or 2M) with the best held-out success at wind 0.05, noise 0.
+
+## Third queue, "v2" (`scripts/run_improve.sh`)
+Question: do learned policies fail under held gusts because the gust is unobservable from one observation, and
+because training starts in strong wind?
+- **Backup first:** `backup_v1/` holds copies of `results/`, `figures/`, `videos/final/` and `results/tables.tex` as they
+  were after the follow-up queue; git tag `v1-results`. `backup_v1/` is made read-only. New outputs go to new names only:
+  `results/stage{1,2}_eval_v2.csv`, `results/v2_parts/`, `results/*_paired*_v2.*`, `results/tables_v2.{tex,txt}`,
+  `figures/v2/`, `videos/final_v2/`. v1 scripts (`make_figures.py`, `paired_stage2.py`, `run_*.sh`) are unchanged.
+- **New options (off by default; default behaviour verified identical: APF Stage 2 at 0.05 N still gives 51/200):**
+  - `--frame-stack K`: `baselines.FrameStack`, outermost wrapper; observation = last K raw observations, oldest first,
+    first observation repeated at reset. The residual wrappers sit inside it and keep using the single current observation.
+  - `--wind-curriculum` (`--wind-max 0.065`, `--wind-ramp-frac 0.4`): the training envs' gust std ramps linearly from 0 to
+    0.065 N over the first 40% of the steps (updated at every rollout), then each episode samples it from U(0, 0.065).
+    The periodic evaluation used for checkpoint selection stays at the fixed `--wind` (0.05 N), same as the v1 wind runs.
+  - `--residual-pid`: `baselines.ResidualPID`, action = clip(PID + 0.5 * policy, -1, 1), zero-initialised output layer.
+  - `train.py` now writes `config.json` in the run directory; `evaluate.py`, `make_video.py` and `paired_v2.py` read the
+    wrappers from it (older runs: a `_res` suffix means residual-on-APF).
+- **Runs (wind tag 0.05 in the name = selection wind), seeds 0-2:**
+  (ii) `ppo_stage1_wind0.05_seed<s>_wcfs` 2M steps, 8 envs, one at a time, otherwise as the v1 2M runs;
+  (iii) `ppo_stage2_wind0.05_seed<s>_apfres_wcfs` 1M steps, 4 envs, settings of the v1 residual runs (prox 0.1,
+  log_std_init -1.5, 50 eval episodes every 50k); (iv) `ppo_stage1_wind0.05_seed<s>_pidres_wcfs` 1M steps, 4 envs,
+  log_std_init -1.5, 50 eval episodes every 50k; (i) `ppo_stage1_wind0.05_seed<s>_wc` 2M steps, as (ii) without the stack.
+  (iii) and (iv) share a pool of two parallel runs. No run starts after 08:30; skipped runs are logged with "CUTOFF".
+- **Comparisons the report uses:** (i) and (ii) vs v1 "PPO trained at 0.05 N, 2M"; (iii) vs v1 residual trained at 0.05 N;
+  (iv) vs PID. Note (ii) vs (i) isolates the frame stack; (i) vs v1 2M isolates the wind curriculum.
+- **Paired tests:** Stage 2: all v1 residual models and the new (iii) models vs APF (200 episodes); Stage 1: (iv) vs PID
+  (100 episodes). Exact McNemar per model and wind level, no multiple-comparison correction.

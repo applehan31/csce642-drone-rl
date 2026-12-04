@@ -3,6 +3,7 @@ __pycache__/
 logs/*
 !logs/final.log
 !logs/followup.log
+!logs/improve.log
 !logs/decisions.md
 # trained models / normalisation stats (CSVs under runs/ are kept)
 runs/**/*.zip

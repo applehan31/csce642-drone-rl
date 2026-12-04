@@ -39,7 +39,7 @@ def wilson(k, n, z=1.96):
     p = k / n
     c = (p + z * z / (2 * n)) / (1 + z * z / n)
     h = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
-    return p - (c - h), (c + h) - p
+    return max(p - (c - h), 0.0), max((c + h) - p, 0.0)   # rounding can give -1e-17 at p = 0 or 1
 
 
 def method_of(policy):

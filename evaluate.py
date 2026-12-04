@@ -8,12 +8,13 @@ Examples:
 import argparse
 import collections
 import csv
+import json
 import os
 import pickle
 
 import numpy as np
 
-from baselines import APF, PIDStraightLine, RandomPolicy, ResidualAPF
+from baselines import APF, PIDStraightLine, RandomPolicy, ResidualAPF, wrap_env
 from envs.goal_env import GoalAviary
 
 EVAL_SEED0 = 10_000  # episode i uses seed EVAL_SEED0 + i; used for checkpoint selection during training
@@ -22,12 +23,12 @@ CAUSES = ("success", "obstacle", "tilt", "ground", "out_of_volume", "timeout")
 
 
 def run_episodes(policy, n_episodes=100, wind_sigma=0.0, obs_noise=0.0, stage=1, seed0=EVAL_SEED0, gui=False,
-                 gust_hold=1, c3=0.0, residual=False, **env_extra):
+                 gust_hold=1, c3=0.0, residual=False, residual_pid=False, frame_stack=1, **env_extra):
     env = GoalAviary(wind_sigma=wind_sigma, obs_noise=obs_noise, gust_hold=gust_hold, c3=c3,
                      n_obstacles=0 if stage == 1 else 3, gui=gui, **env_extra)
     dt = 1.0 / env.CTRL_FREQ
-    if residual:   # the policy outputs a residual on top of APF
-        env = ResidualAPF(env)
+    # residual: the policy outputs a residual on top of APF (residual_pid: on top of PID); frame_stack: last k obs
+    env = wrap_env(env, residual=residual, residual_pid=residual_pid, frame_stack=frame_stack)
     causes, times, dists, rets = collections.Counter(), [], [], []
     for i in range(n_episodes):
         obs, info = env.reset(seed=seed0 + i)
@@ -74,6 +75,20 @@ def load_sb3_policy(run_dir, deterministic=True, which="best"):
     return policy
 
 
+def run_config(run_dir):
+    """Wrapper settings a run was trained with: dict(residual, residual_pid, frame_stack).
+    Read from <run_dir>/config.json (written by train.py); older runs have none -> '_res' suffix means residual-on-APF."""
+    cfg = dict(residual=False, residual_pid=False, frame_stack=1)
+    path = os.path.join(run_dir, "config.json")
+    if os.path.exists(path):
+        with open(path) as f:
+            saved = json.load(f)
+        cfg.update({k: saved[k] for k in cfg if k in saved})
+    elif os.path.basename(os.path.normpath(run_dir)).endswith("_res"):
+        cfg["residual"] = True
+    return cfg
+
+
 def make_policy(name, which="best"):
     if name == "pid":
         return PIDStraightLine()
@@ -115,12 +130,19 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="results/eval.csv")
     ap.add_argument("--gui", action="store_true")
     ap.add_argument("--residual", action="store_true", help="policy was trained with train.py --residual")
+    ap.add_argument("--residual-pid", action="store_true", help="policy was trained with train.py --residual-pid")
+    ap.add_argument("--frame-stack", type=int, default=1, help="policy was trained with train.py --frame-stack K")
     ap.add_argument("--seed0", type=int, default=EVAL_SEED0, help="first evaluation seed (episode i uses seed0 + i)")
     ap.add_argument("--tag", default="", help="machine / run tag written to the CSV")
     args = ap.parse_args()
 
+    wrap = dict(residual=args.residual, residual_pid=args.residual_pid, frame_stack=args.frame_stack)
+    if os.path.exists(os.path.join(args.policy, "config.json")):   # newer runs record their wrappers
+        saved = run_config(args.policy)
+        wrap = dict(residual=wrap["residual"] or saved["residual"], residual_pid=wrap["residual_pid"] or saved["residual_pid"],
+                    frame_stack=max(wrap["frame_stack"], saved["frame_stack"]))
     res = run_episodes(make_policy(args.policy, args.which), args.episodes, args.wind, args.noise, args.stage,
-                       seed0=args.seed0, gui=args.gui, gust_hold=args.gust_hold, residual=args.residual)
+                       seed0=args.seed0, gui=args.gui, gust_hold=args.gust_hold, **wrap)
     row = {"machine": args.tag, "policy": args.policy + ("+residual" if args.residual else ""), "stage": args.stage, "wind_sigma": args.wind, "gust_hold": args.gust_hold,
            "obs_noise": args.noise, "eval_seed0": args.seed0, **res}
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
