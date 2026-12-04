@@ -49,3 +49,7 @@ ppo_stage2_wind0.05_seed2_apfres_wc     2       0.050           51              
 ppo_stage2_wind0.05_seed2_apfres_wc     2       0.065           19               24                        11                         6          0.33231
 12-04 15:24:27 step 4: Stage 2 v3 tables
 [tables] wrote results/tables_stage2_v3.tex and .txt
+To https://github.com/applehan31/csce642-drone-rl.git
+   7cc24dd..86eb999  main -> main
+12-04 15:24:29 committed and pushed
+12-04 15:24:29 === last2 queue finished ===
