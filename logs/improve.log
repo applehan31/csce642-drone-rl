@@ -216,3 +216,7 @@ episode 2 (seed 20025): {'APF': ('timeout', '15.0s'), 'Residual PPO + APF (v2)':
 episode 3 (seed 20001): {'APF': ('success', '6.6s'), 'Residual PPO + APF (v2)': ('success', '6.6s')}
 episode 4 (seed 20000): {'APF': ('obstacle', '2.5s'), 'Residual PPO + APF (v2)': ('obstacle', '2.5s')}
 saved videos/final_v2/stage2_apf_vs_residual_v2_wind0.05.mp4 (651 frames)
+To https://github.com/applehan31/csce642-drone-rl.git
+   c9745c5..77d7fa6  main -> main
+12-04 06:19:03 committed and pushed
+12-04 06:19:03 === improve queue finished ===
