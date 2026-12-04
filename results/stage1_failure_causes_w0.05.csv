@@ -1,0 +1,6 @@
+label,success,tilt,out_of_volume,ground,timeout
+PID,67.0,11.0,1.0,0.0,21.0
+"PPO (trained at 0 N, 500k)",16.0,33.0,13.0,0.0,38.0
+"NEW (i) PPO, wind curriculum only (2M)",57.0,25.3,2.3,0.0,15.3
+"SAC (trained at 0 N, 1M)",30.0,16.7,26.0,0.3,27.0
+"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",70.3,14.7,1.0,0.0,14.0

@@ -5,9 +5,10 @@ import re
 # family -> colour (same palette as scripts/make_figures.py, plus violet for the new learned variants)
 COL = {"PID": "#257de0", "APF": "#f47230", "Random": "#9c9c9c", "PPO": "#00b894", "SAC": "#f2a600",
        "Residual": "#ee7fac", "PPO+WC": "#b49cf5", "PPO+WC+FS": "#6b4de0", "ResPID+WC+FS": "#ee7fac",
-       "ResAPF+WC+FS": "#6b4de0"}
-ORDER = ["PID", "APF", "Random", "PPO", "SAC", "Residual", "PPO+WC", "PPO+WC+FS", "ResPID+WC+FS", "ResAPF+WC+FS"]
-NEW = ("PPO+WC", "PPO+WC+FS", "ResPID+WC+FS", "ResAPF+WC+FS")
+       "ResAPF+WC+FS": "#6b4de0", "ResPID+WC": "#c2410c", "PPO+WC4M": "#0f766e"}
+ORDER = ["PID", "APF", "Random", "PPO", "SAC", "Residual", "PPO+WC", "PPO+WC+FS", "ResPID+WC+FS", "ResAPF+WC+FS",
+         "ResPID+WC", "PPO+WC4M"]
+NEW = ("PPO+WC", "PPO+WC+FS", "ResPID+WC+FS", "ResAPF+WC+FS", "ResPID+WC", "PPO+WC4M")
 
 
 def label_of(policy):
@@ -18,6 +19,10 @@ def label_of(policy):
         return lab, lab, None, None
     m = re.match(r"(ppo|sac)_stage(\d)_wind([\d.]+)_seed(\d+)_?(.*)", name)
     algo, stage, wind, seed, tag = m.group(1), int(m.group(2)), float(m.group(3)), int(m.group(4)), m.group(5)
+    if tag.startswith("pidres_wc") and "wcfs" not in tag:      # v3
+        return "ResPID+WC", "NEW (v) Residual PPO+PID, wind curriculum, no frame stack (1M)", None, seed
+    if tag.startswith("wc4M"):                                  # v3
+        return "PPO+WC4M", "NEW (vi) PPO, wind curriculum only (4M)", None, seed
     if "pidres" in tag:
         return "ResPID+WC+FS", "NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)", None, seed
     if "apfres" in tag:

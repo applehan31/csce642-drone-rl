@@ -69,3 +69,21 @@ because training starts in strong wind?
   (iv) vs PID. Note (ii) vs (i) isolates the frame stack; (i) vs v1 2M isolates the wind curriculum.
 - **Paired tests:** Stage 2: all v1 residual models and the new (iii) models vs APF (200 episodes); Stage 1: (iv) vs PID
   (100 episodes). Exact McNemar per model and wind level, no multiple-comparison correction.
+
+## Last queue (v3, Stage 1 only) and Overleaf figures — Dec 4, 11:30
+
+- **Order:** the queue (`scripts/run_last.sh`) was launched before the Part A housekeeping, because it needs about
+  2 h 25 min and must end by 14:30; Part A was done while it trained (light CPU, trajectory figure only when 4 cores were free).
+- **Runs:** (v) `ppo_stage1_wind0.05_seed<s>_pidres_wc`: exactly run (iv) without `--frame-stack` (1M steps, 4 envs, two at
+  a time, log_std_init -1.5, 50 eval episodes every 50k). (vi) `ppo_stage1_wind0.05_seed<s>_wc4M`: exactly run (i) with
+  4M steps (8 envs, one at a time).
+- **Time limits:** no run starts after 13:30. A run still training at 14:10 is stopped (`timeout`) so evaluation, paired
+  analysis, figure and push fit before 14:30; its best checkpoint so far is still evaluated and reported as stopped early.
+- **Outputs:** `results/stage1_eval_v3.csv` = `stage1_eval_v2.csv` + new rows; `results/stage1_paired_pid_v3.*`;
+  `results/tables_v3.tex/.txt`; `figures/v3/success_vs_wind_stage1_v3` (both noise levels). Labels in `scripts/v2_common.py`.
+- **Overleaf figures** (`scripts/make_overleaf_figures.py` -> `overleaf_figures/`): redrawn at 3.5 in width with 8 pt text
+  instead of shrinking the wide versions; two-panel figures are stacked (learning curves 2x1, failure causes 2x2).
+  `success_vs_wind_stage1_v2.pdf` shows noise 0 only, v2 data (no v3 rows, to match its name), short legend labels,
+  and leaves out Random, PPO 0.05 N 500k and SAC 0.05 N (all in the tables). `figures/` is not modified.
+- **Machine comparison** (`scripts/part_a_analysis.py`): "agree within seed-to-seed spread" = |difference of the 3-seed
+  means| <= the larger of the two machines' seed stds; also reported against 2 standard errors of the difference.
