@@ -97,3 +97,48 @@ To https://github.com/applehan31/csce642-drone-rl.git
 12-03 20:45:54 block 3 done, committed and pushed
 12-03 20:45:54 block 4: Stage 1 experiments (scripts/run_stage1.sh, output in logs/stage1_queue.log)
 12-04 02:10:58 block 4: === finished: results/stage1_eval_yonghee.csv (112 rows), results/stage1_train_curves_yonghee.csv ===
+To https://github.com/applehan31/csce642-drone-rl.git
+   a0da958..854c990  main -> main
+12-04 02:11:00 block 4 done, committed and pushed
+12-04 02:11:00 block 5: figures
+Traceback (most recent call last):
+  File "/home/apple/2026fall/csce642/project/scripts/make_figures.py", line 300, in main
+    fn()
+  File "/home/apple/2026fall/csce642/project/scripts/make_figures.py", line 295, in <lambda>
+    ("success_stage1", lambda: summaries.__setitem__(1, fig_success_vs_wind(s1_path, 1))),
+  File "/home/apple/2026fall/csce642/project/scripts/make_figures.py", line 159, in fig_success_vs_wind
+    ax.errorbar(g["wind"], 100 * g["mean"], yerr=100 * np.array([g["lo"], g["hi"]]), fmt=MARK[fam] + ls,
+  File "/home/apple/miniconda3/envs/drones/lib/python3.10/site-packages/matplotlib/_api/deprecation.py", line 453, in wrapper
+    return func(*args, **kwargs)
+  File "/home/apple/miniconda3/envs/drones/lib/python3.10/site-packages/matplotlib/__init__.py", line 1524, in inner
+    return func(
+  File "/home/apple/miniconda3/envs/drones/lib/python3.10/site-packages/matplotlib/axes/_axes.py", line 3825, in errorbar
+    raise ValueError(
+ValueError: 'yerr' must not contain negative values
+pybullet build time: Jan 29 2025 23:16:28
+/home/apple/gym-pybullet-drones/gym_pybullet_drones/envs/BaseAviary.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[figures] wrote figures/learning_curves_stage1.pdf / .png
+[figures] wrote figures/learning_curves_stage2.pdf / .png
+[figures] success_stage1 FAILED:
+[figures] wrote figures/success_vs_wind_stage2.pdf / .png
+[figures] wrote figures/failure_causes_stage2.pdf / .png
+[figures] wrote figures/obs_encoding_ablation.pdf / .png
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[INFO] BaseAviary.__init__() loaded parameters from the drone's .urdf:
+[INFO] m 0.027000, L 0.039700,
+[INFO] ixx 0.000014, iyy 0.000014, izz 0.000022,
+[INFO] kf 3.160000e-10, km 7.940000e-12,
+[INFO] t2w 2.250000, max_speed_kmh 30.000000,
+[INFO] gnd_eff_coeff 11.368590, prop_radius 0.023135,
+[INFO] drag_xy_coeff 0.000001, drag_z_coeff 0.000001,
+[INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
+[figures] wrote figures/trajectory_apf_vs_residual.pdf / .png
+[figures] wrote results/tables.tex
