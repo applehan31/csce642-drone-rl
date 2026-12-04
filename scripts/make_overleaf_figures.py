@@ -47,11 +47,21 @@ S1 = [("PID", "PID", "-", "o"),
       ("PPO (trained at 0 N, 500k", "PPO, no wind (500k)", "--", "^")]
 
 
-def success_vs_wind_stage1_v2(path="results/stage1_eval_v2.csv", name="success_vs_wind_stage1_v2"):
+# final version: the six lines used in the report (v3 data)
+S1_FINAL = [("PID", "PID", "-", "o"),
+            ("NEW (v)", "Residual on PID, curriculum", "-", "P"),
+            ("NEW (iv)", "Residual on PID, curriculum + frame stack", "-", "X"),
+            ("NEW (i)", "PPO, wind curriculum (2M)", "-", "v"),
+            ("SAC (trained at 0 N", "SAC, trained without wind", "--", "D"),
+            ("PPO (trained at 0 N, 500k", "PPO, trained without wind", "--", "^")]
+
+
+def success_vs_wind_stage1_v2(path="results/stage1_eval_v2.csv", name="success_vs_wind_stage1_v2", items=None, png=False):
+    items = items or S1
     df = pd.read_csv(path); df = df[df.obs_noise == 0]
     df["family"], df["label"], _, _ = zip(*df["policy"].map(label_of))
     fig, ax = plt.subplots(figsize=(W, 4.1))
-    for prefix, short, ls, mk in S1:
+    for prefix, short, ls, mk in items:
         d = df[df.label.str.startswith(prefix)]
         if d.empty:
             continue
@@ -69,6 +79,8 @@ def success_vs_wind_stage1_v2(path="results/stage1_eval_v2.csv", name="success_v
     ax.set_ylim(-2, 104); ax.set_xlabel("wind sigma (N)"); ax.set_ylabel("success rate (%)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1)
     fig.tight_layout()
+    if png:
+        fig.savefig(f"{OUT}/{name}.png", dpi=200)
     save(fig, name)
 
 
@@ -164,7 +176,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-trajectory", action="store_true")
     ap.add_argument("--only-trajectory", action="store_true")
+    ap.add_argument("--only-final", action="store_true", help="only success_vs_wind_stage1_final (pdf + png preview)")
     a = ap.parse_args()
+    if a.only_final:
+        success_vs_wind_stage1_v2("results/stage1_eval_v3.csv", "success_vs_wind_stage1_final", S1_FINAL, png=True); sys.exit()
     if not a.only_trajectory:
         learning_curves_stage1(); success_vs_wind_stage1_v2(); obs_encoding_ablation(); failure_causes_stage2()
     if not a.skip_trajectory:

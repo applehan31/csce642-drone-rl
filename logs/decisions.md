@@ -87,3 +87,12 @@ because training starts in strong wind?
   and leaves out Random, PPO 0.05 N 500k and SAC 0.05 N (all in the tables). `figures/` is not modified.
 - **Machine comparison** (`scripts/part_a_analysis.py`): "agree within seed-to-seed spread" = |difference of the 3-seed
   means| <= the larger of the two machines' seed stds; also reported against 2 standard errors of the difference.
+
+## Queue last2 (Stage 2) and final figure — Dec 4, 14:40
+
+- (vii) `ppo_stage2_wind0.05_seed<s>_apfres_wc`: exactly run (iii) without `--frame-stack`. No run starts after 15:15; a run
+  still training at 15:40 is stopped and its best checkpoint evaluated. Outputs: `results/stage2_eval_v3.csv`,
+  `results/stage2_paired_v3.*` (new models only), `results/tables_stage2_v3.tex/.txt`.
+- `overleaf_figures/success_vs_wind_stage1_final.pdf/.png`: six lines as requested, v3 data; the zip was rebuilt to include it.
+- The Stage 1 3D clip was re-rendered under the same file name with the (v) model of seed 1 (best held-out success at
+  0.05 N: 84%); the earlier version (frame-stack model) is in git history (commit ce517e5).
