@@ -1,0 +1,4 @@
+12-03 19:35:14 === queue started (pid 30848) ===
+12-03 19:35:14 block 1: waiting for Track A (runs/ppo_stage2_wind0.0_seed0_trackA)
+12-03 19:35:14 block 1: Track A finished: runs/ppo_stage2_wind0.0_seed0_trackA  best success=0.26
+12-03 19:35:14 block 1: Track A best eval row: 1200000,0.26,0.74,0.0  (timesteps,success,collision,timeout)
