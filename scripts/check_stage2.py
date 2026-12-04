@@ -16,5 +16,8 @@ for i in range(200):
     along = rel @ e; lat = np.abs(rel @ np.array([-e[1], e[0]]))
     blocked += bool(np.any((lat < OBS_RADIUS + DRONE_RADIUS) & (along > 0) & (along < np.linalg.norm(g - s))))
     dmin.append(min(np.linalg.norm(env.obstacles - s, axis=1).min(), np.linalg.norm(env.obstacles - g, axis=1).min()))
-    assert np.allclose(np.linalg.norm(obs[15:17]), np.linalg.norm(env.obstacles - s, axis=1).min(), atol=1e-4)
+    from envs.goal_env import decode_offsets
+    dec = decode_offsets(obs[15:])
+    near = sorted(np.linalg.norm(env.obstacles - s, axis=1))[:len(dec)]
+    assert np.allclose(np.linalg.norm(dec, axis=1), near, atol=1e-4)   # encode/decode round trip
 print(f"200 resets in {time.time()-t:.1f}s; straight line blocked in {blocked/2:.0f}% of layouts; min centre distance to start/goal {min(dmin):.2f} m")

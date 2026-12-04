@@ -21,9 +21,9 @@ CAUSES = ("success", "obstacle", "tilt", "ground", "out_of_volume", "timeout")
 
 
 def run_episodes(policy, n_episodes=100, wind_sigma=0.0, obs_noise=0.0, stage=1, seed0=EVAL_SEED0, gui=False,
-                 gust_hold=1, c3=0.0):
+                 gust_hold=1, c3=0.0, **env_extra):
     env = GoalAviary(wind_sigma=wind_sigma, obs_noise=obs_noise, gust_hold=gust_hold, c3=c3,
-                     n_obstacles=0 if stage == 1 else 3, gui=gui)
+                     n_obstacles=0 if stage == 1 else 3, gui=gui, **env_extra)
     dt = 1.0 / env.CTRL_FREQ
     causes, times, dists, rets = collections.Counter(), [], [], []
     for i in range(n_episodes):

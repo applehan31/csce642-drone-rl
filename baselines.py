@@ -1,7 +1,7 @@
 """Classical baselines. A policy is a callable: obs (np.ndarray) -> action (4,) in [-1, 1]."""
 import numpy as np
 
-from envs.goal_env import DRONE_RADIUS, MAX_SPEED, OBS_RADIUS
+from envs.goal_env import DRONE_RADIUS, MAX_SPEED, OBS_RADIUS, decode_offsets
 
 
 def _to_action(v):
@@ -55,7 +55,7 @@ class APF:
         v, d = _attract(obs, self.k)
         fade = min(1.0, d / self.fade_dist) ** 2 if self.fade_dist > 0 else 1.0   # ~0 at the goal
         rho_min = np.inf
-        for off in np.asarray(obs[15:], dtype=np.float64).reshape(-1, 2):   # drone -> cylinder centre
+        for off in decode_offsets(obs[15:]):   # drone -> cylinder centre [m], cylinders in sensing range
             dist = np.linalg.norm(off)
             rho = max(dist - OBS_RADIUS - DRONE_RADIUS, 1e-3)
             rho_min = min(rho_min, rho)

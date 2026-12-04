@@ -31,12 +31,37 @@ OBS_HEIGHT = 2.5        # taller than the flight volume (+ margin)
 DRONE_RADIUS = 0.06     # collision if horizontal distance to cylinder axis < OBS_RADIUS + DRONE_RADIUS
 OBS_CLEAR = 0.6         # min horizontal distance from cylinder centre to start and to goal [m]
 OBS_LATERAL = 0.75      # cylinders sampled within this lateral distance of the start-goal line [m]
+PROX_DIST = 0.3         # optional proximity penalty (prox) applies within this distance of a surface [m]
+OBS_SENSE = 1.5         # cylinders farther than this (surface distance) read as zero in the observation [m]
 MIN_GAP = 0.5           # a corridor at least this wide must connect start and goal [m]
 
 # grid used for the "is there a passable path" check (covers volume + margin)
 _GRID_RES = 0.05
 _GX, _GY = np.meshgrid(np.arange(VOL_LOW[0] - MARGIN, VOL_HIGH[0] + MARGIN + 1e-9, _GRID_RES),
                        np.arange(VOL_LOW[1] - MARGIN, VOL_HIGH[1] + MARGIN + 1e-9, _GRID_RES), indexing="ij")
+
+
+def encode_offsets(offs):
+    """Raw horizontal offsets drone -> cylinder centre, (n, 2) -> bounded features, nearest first.
+
+    feature = unit direction * max(0, 1 - surface_distance / OBS_SENSE): zero for far cylinders, norm -> 1 at
+    the surface. Raw metre offsets of far, irrelevant cylinders stopped PPO from learning even goal reaching.
+    """
+    dist = np.linalg.norm(offs, axis=1)
+    order = np.argsort(dist)
+    offs, dist = offs[order], np.maximum(dist[order], 1e-6)
+    prox = np.clip(1.0 - (dist - OBS_RADIUS) / OBS_SENSE, 0.0, 1.0)
+    return (offs / dist[:, None] * prox[:, None]).ravel()
+
+
+def decode_offsets(feat):
+    """Inverse of encode_offsets for cylinders within sensing range; returns (m, 2) raw offsets (m <= n)."""
+    f = np.asarray(feat, dtype=np.float64).reshape(-1, 2)
+    prox = np.linalg.norm(f, axis=1)
+    keep = prox > 1e-6
+    f, prox = f[keep], prox[keep]
+    dist = (1.0 - np.minimum(prox, 1.0)) * OBS_SENSE + OBS_RADIUS
+    return f / prox[:, None] * dist[:, None]
 
 
 def layout_passable(centers, start_xy, goal_xy):
@@ -60,6 +85,9 @@ class GoalAviary(VelocityAviary):
                  c1: float = 10.0,
                  c2: float = 0.01,
                  c3: float = 0.0,
+                 prox: float = 0.0,
+                 lat_min: float = 0.0,
+                 mask_obstacle_obs: bool = False,
                  gui: bool = False,
                  pyb_freq: int = 240,
                  ctrl_freq: int = 30):
@@ -68,6 +96,10 @@ class GoalAviary(VelocityAviary):
         self.gust_hold = max(int(gust_hold), 1)  # gust resampled every gust_hold control steps (1 = i.i.d.)
         self.n_obstacles = int(n_obstacles)
         self.c1, self.c2, self.c3 = c1, c2, c3  # c3: speed penalty when within NEAR_GOAL of the goal
+        self.mask_obstacle_obs = mask_obstacle_obs   # diagnostic: zero the obstacle dims of the observation
+        self.prox = prox        # proximity penalty coefficient (per step, within PROX_DIST of a cylinder surface)
+        self.lat_min = lat_min  # cylinders sampled with |lateral offset| in [lat_min, lat_min + OBS_LATERAL];
+        #                         0 = real Stage 2 distribution, > 0.36 = start-goal line never blocked
         self.goal = np.array([2.0, 2.0, 1.0])
         self.obstacles = np.zeros((0, 2))        # cylinder centres (x, y), set in reset()
         self.wind = np.zeros(3)
@@ -126,12 +158,17 @@ class GoalAviary(VelocityAviary):
         perp = np.array([-e[1], e[0]])
         while True:
             t = self.np_random.uniform(0.0, 1.0, self.n_obstacles)
-            u = self.np_random.uniform(-OBS_LATERAL, OBS_LATERAL, self.n_obstacles)
+            u = (self.np_random.uniform(self.lat_min, self.lat_min + OBS_LATERAL, self.n_obstacles)
+                 * self.np_random.choice([-1.0, 1.0], self.n_obstacles))
             c = s + t[:, None] * axis + u[:, None] * perp
             if min(np.linalg.norm(c - s, axis=1).min(), np.linalg.norm(c - g, axis=1).min()) < OBS_CLEAR:
                 continue
             if layout_passable(c, s, g):
                 return c
+
+    def set_lat_min(self, lat_min):
+        """Curriculum hook (called through VecEnv.env_method); takes effect at the next reset."""
+        self.lat_min = float(lat_min)
 
     def step(self, action):
         # gust F ~ N(0, sigma^2 I) resampled every gust_hold control steps, held over all physics substeps (see _physics)
@@ -145,6 +182,10 @@ class GoalAviary(VelocityAviary):
         reward = self.c1 * (self.d_prev - d) - self.c2
         if d < NEAR_GOAL:
             reward -= self.c3 * float(np.linalg.norm(vel))
+        if self.prox > 0 and len(self.obstacles):
+            surf = np.linalg.norm(self.obstacles - pos[:2], axis=1).min() - OBS_RADIUS   # distance to nearest surface
+            if surf < PROX_DIST:
+                reward -= self.prox * (1.0 - max(surf, 0.0) / PROX_DIST)
         self.d_prev = d
 
         # outcome of this step; "cause" is '' while the episode continues
@@ -196,12 +237,15 @@ class GoalAviary(VelocityAviary):
         pos, rpy, vel, ang = s[0:3], s[7:10], s[10:13], s[13:16]
         parts = [pos, self.goal - pos, vel, rpy, ang]
         if self.n_obstacles > 0:
-            # horizontal offsets drone -> each cylinder centre, nearest first
-            offs = (self.obstacles - pos[:2]) if len(self.obstacles) else np.zeros((self.n_obstacles, 2))
-            parts.append(offs[np.argsort(np.linalg.norm(offs, axis=1))].ravel())
+            # horizontal offsets drone -> each cylinder centre [m]
+            offs = (self.obstacles - pos[:2]) if len(self.obstacles) else np.full((self.n_obstacles, 2), 100.0)
+            parts.append(offs.ravel())
         obs = np.concatenate(parts)
-        if self.obs_noise > 0:
+        if self.obs_noise > 0:   # same sensor noise on every measured quantity, incl. the raw offsets
             obs = obs + self.np_random.normal(0.0, self.obs_noise, obs.shape)
+        if self.n_obstacles > 0:
+            feat = encode_offsets(obs[15:].reshape(-1, 2))
+            obs = np.concatenate([obs[:15], np.zeros_like(feat) if self.mask_obstacle_obs else feat])
         return obs.astype(np.float32)
 
     def _preprocessAction(self, action):
