@@ -1,0 +1,2 @@
+machine,policy,stage,wind_sigma,gust_hold,obs_noise,eval_seed0,episodes,success_rate,collision_rate,timeout_rate,mean_time_to_goal,mean_final_distance,mean_return,n_obstacle,n_tilt,n_ground,n_out_of_volume,n_timeout
+yonghee,runs/ppo_stage1_wind0.05_seed1_wc4M,1,0.0,30,0.2,20000,100,0.51,0.46,0.03,8.177124183006537,0.26231085250285946,20.459632153313347,0,44,0,2,3
