@@ -1,0 +1,37 @@
+model,method,seed,wind_sigma,episodes,apf_success,learned_success,both_success,both_fail,apf_fail_learned_success,apf_success_learned_fail,mcnemar_exact_p
+ppo_stage2_wind0.05_seed0_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",0,0.0,200,156,150,144,38,6,12,0.23788
+ppo_stage2_wind0.05_seed0_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",0,0.04,200,94,96,83,93,13,11,0.83882
+ppo_stage2_wind0.05_seed0_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",0,0.05,200,51,66,43,126,23,8,0.01067
+ppo_stage2_wind0.05_seed0_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",0,0.065,200,19,23,13,171,10,6,0.4545
+ppo_stage2_wind0.05_seed0_res,"Residual PPO+APF (trained at 0.05 N, 1M)",0,0.0,200,156,151,145,38,6,11,0.33231
+ppo_stage2_wind0.05_seed0_res,"Residual PPO+APF (trained at 0.05 N, 1M)",0,0.04,200,94,105,84,85,21,10,0.07076
+ppo_stage2_wind0.05_seed0_res,"Residual PPO+APF (trained at 0.05 N, 1M)",0,0.05,200,51,74,44,119,30,7,0.00019
+ppo_stage2_wind0.05_seed0_res,"Residual PPO+APF (trained at 0.05 N, 1M)",0,0.065,200,19,36,16,161,20,3,0.00049
+ppo_stage2_wind0.05_seed1_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",1,0.0,200,156,153,142,33,11,14,0.69004
+ppo_stage2_wind0.05_seed1_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",1,0.04,200,94,99,79,86,20,15,0.49956
+ppo_stage2_wind0.05_seed1_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",1,0.05,200,51,62,34,121,28,17,0.13516
+ppo_stage2_wind0.05_seed1_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",1,0.065,200,19,18,9,172,9,10,1.0
+ppo_stage2_wind0.05_seed1_res,"Residual PPO+APF (trained at 0.05 N, 1M)",1,0.0,200,156,147,138,35,9,18,0.12208
+ppo_stage2_wind0.05_seed1_res,"Residual PPO+APF (trained at 0.05 N, 1M)",1,0.04,200,94,104,81,83,23,13,0.1325
+ppo_stage2_wind0.05_seed1_res,"Residual PPO+APF (trained at 0.05 N, 1M)",1,0.05,200,51,60,36,125,24,15,0.19959
+ppo_stage2_wind0.05_seed1_res,"Residual PPO+APF (trained at 0.05 N, 1M)",1,0.065,200,19,22,10,169,12,9,0.66362
+ppo_stage2_wind0.05_seed2_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",2,0.0,200,156,156,149,37,7,7,1.0
+ppo_stage2_wind0.05_seed2_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",2,0.04,200,94,100,84,90,16,10,0.32694
+ppo_stage2_wind0.05_seed2_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",2,0.05,200,51,59,40,130,19,11,0.20049
+ppo_stage2_wind0.05_seed2_apfres_wcfs,"NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)",2,0.065,200,19,18,13,176,5,6,1.0
+ppo_stage2_wind0.05_seed2_res,"Residual PPO+APF (trained at 0.05 N, 1M)",2,0.0,200,156,147,141,38,6,15,0.07835
+ppo_stage2_wind0.05_seed2_res,"Residual PPO+APF (trained at 0.05 N, 1M)",2,0.04,200,94,97,81,90,16,13,0.71107
+ppo_stage2_wind0.05_seed2_res,"Residual PPO+APF (trained at 0.05 N, 1M)",2,0.05,200,51,59,42,132,17,9,0.16864
+ppo_stage2_wind0.05_seed2_res,"Residual PPO+APF (trained at 0.05 N, 1M)",2,0.065,200,19,20,12,173,8,7,1.0
+ppo_stage2_wind0.0_seed0_res,"Residual PPO+APF (trained at 0 N, 1M)",0,0.0,200,156,144,137,37,7,19,0.02896
+ppo_stage2_wind0.0_seed0_res,"Residual PPO+APF (trained at 0 N, 1M)",0,0.04,200,94,85,67,88,18,27,0.23269
+ppo_stage2_wind0.0_seed0_res,"Residual PPO+APF (trained at 0 N, 1M)",0,0.05,200,51,65,40,124,25,11,0.02882
+ppo_stage2_wind0.0_seed0_res,"Residual PPO+APF (trained at 0 N, 1M)",0,0.065,200,19,24,14,171,10,5,0.30176
+ppo_stage2_wind0.0_seed1_res,"Residual PPO+APF (trained at 0 N, 1M)",1,0.0,200,156,155,148,37,7,8,1.0
+ppo_stage2_wind0.0_seed1_res,"Residual PPO+APF (trained at 0 N, 1M)",1,0.04,200,94,97,82,91,15,12,0.70111
+ppo_stage2_wind0.0_seed1_res,"Residual PPO+APF (trained at 0 N, 1M)",1,0.05,200,51,64,43,128,21,8,0.02412
+ppo_stage2_wind0.0_seed1_res,"Residual PPO+APF (trained at 0 N, 1M)",1,0.065,200,19,22,13,172,9,6,0.60724
+ppo_stage2_wind0.0_seed2_res,"Residual PPO+APF (trained at 0 N, 1M)",2,0.0,200,156,156,144,32,12,12,1.0
+ppo_stage2_wind0.0_seed2_res,"Residual PPO+APF (trained at 0 N, 1M)",2,0.04,200,94,102,78,82,24,16,0.26819
+ppo_stage2_wind0.0_seed2_res,"Residual PPO+APF (trained at 0 N, 1M)",2,0.05,200,51,59,36,126,23,15,0.25588
+ppo_stage2_wind0.0_seed2_res,"Residual PPO+APF (trained at 0 N, 1M)",2,0.065,200,19,21,8,168,13,11,0.83882

@@ -1,0 +1,13 @@
+model,method,seed,wind_sigma,episodes,pid_success,learned_success,both_success,both_fail,pid_fail_learned_success,pid_success_learned_fail,mcnemar_exact_p
+ppo_stage1_wind0.05_seed0_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",0,0.0,100,100,100,100,0,0,0,1.0
+ppo_stage1_wind0.05_seed0_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",0,0.04,100,92,95,88,1,7,4,0.54883
+ppo_stage1_wind0.05_seed0_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",0,0.05,100,67,71,61,23,10,6,0.4545
+ppo_stage1_wind0.05_seed0_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",0,0.065,100,34,39,29,56,10,5,0.30176
+ppo_stage1_wind0.05_seed1_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",1,0.0,100,100,100,100,0,0,0,1.0
+ppo_stage1_wind0.05_seed1_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",1,0.04,100,92,94,89,3,5,3,0.72656
+ppo_stage1_wind0.05_seed1_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",1,0.05,100,67,68,58,23,10,9,1.0
+ppo_stage1_wind0.05_seed1_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",1,0.065,100,34,39,31,58,8,3,0.22656
+ppo_stage1_wind0.05_seed2_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",2,0.0,100,100,100,100,0,0,0,1.0
+ppo_stage1_wind0.05_seed2_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",2,0.04,100,92,95,88,1,7,4,0.54883
+ppo_stage1_wind0.05_seed2_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",2,0.05,100,67,72,60,21,12,7,0.35928
+ppo_stage1_wind0.05_seed2_pidres_wcfs,"NEW (iv) Residual PPO+PID, wind curriculum + frame stack (1M)",2,0.065,100,34,41,27,52,14,7,0.18925
