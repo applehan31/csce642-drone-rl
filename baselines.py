@@ -1,4 +1,5 @@
 """Classical baselines. A policy is a callable: obs (np.ndarray) -> action (4,) in [-1, 1]."""
+import gymnasium as gym
 import numpy as np
 
 from envs.goal_env import DRONE_RADIUS, MAX_SPEED, OBS_RADIUS, decode_offsets
@@ -77,6 +78,29 @@ class APF:
             v = (1.0 - self.smooth) * self.v_prev + self.smooth * v
         self.v_prev = v
         return _to_action(v)
+
+
+class ResidualAPF(gym.Wrapper):
+    """Residual RL on top of APF: executed action = clip(APF(obs) + scale * policy_action, -1, 1).
+
+    Observation, reward and action space are unchanged, so train.py / evaluate.py work as-is (--residual).
+    """
+
+    def __init__(self, env, scale=0.5):
+        super().__init__(env)
+        self.scale = scale
+        self.apf = APF()
+        self._obs = None
+
+    def reset(self, **kwargs):
+        self._obs, info = self.env.reset(**kwargs)
+        self.apf.reset()
+        return self._obs, info
+
+    def step(self, action):
+        a = np.clip(self.apf(self._obs) + self.scale * np.asarray(action, dtype=np.float32), -1.0, 1.0)
+        self._obs, r, term, trunc, info = self.env.step(a)
+        return self._obs, r, term, trunc, info
 
 
 class RandomPolicy:

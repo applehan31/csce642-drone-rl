@@ -4,3 +4,4 @@ logs/
 # trained models / normalisation stats (CSVs under runs/ are kept)
 runs/**/*.zip
 runs/**/*.pkl
+results/stage1_parts/

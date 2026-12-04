@@ -6,6 +6,7 @@ Example:
 Outputs in runs/<algo>_stage<k>_wind<w>_seed<s>[_<tag>]/:
     best_model.zip, best_vecnormalize.pkl   checkpoint with the best eval success (ties -> higher return)
     last_model.zip, last_vecnormalize.pkl   checkpoint from the most recent eval / end of training
+    final_model.zip                         written only when training has finished (used to resume scripts)
     monitor/*.monitor.csv                   per-episode return / length / is_success / collision
     eval.csv                                periodic evaluation (fixed seeds) during training
 """
@@ -27,6 +28,7 @@ from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.env_util import make_vec_env
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize
 
+from baselines import ResidualAPF
 from envs.goal_env import GoalAviary
 from evaluate import append_csv, run_episodes
 
@@ -35,10 +37,11 @@ class EvalCSVCallback(BaseCallback):
     """Every eval_freq env steps: fixed-seed eval, append to eval.csv, save last + best checkpoints."""
 
     def __init__(self, run_dir, eval_freq, n_episodes, env_kwargs, stage, total_steps=0, curriculum=0.0,
-                 curriculum_frac=0.6, stop_success=None):
+                 curriculum_frac=0.6, stop_success=None, residual=False):
         super().__init__()
         self.total_steps, self.curriculum, self.curriculum_frac = total_steps, curriculum, curriculum_frac
         self.stop_success = stop_success
+        self.residual = residual
         self.stop = False
         self.run_dir, self.eval_freq, self.n_episodes = run_dir, eval_freq, n_episodes
         self.env_kwargs, self.stage = env_kwargs, stage
@@ -59,7 +62,7 @@ class EvalCSVCallback(BaseCallback):
         res = run_episodes(policy, self.n_episodes, self.env_kwargs["wind_sigma"], self.env_kwargs["obs_noise"],
                            self.stage, gust_hold=self.env_kwargs["gust_hold"], c3=self.env_kwargs["c3"],
                            prox=self.env_kwargs["prox"], lat_min=self.env_kwargs["lat_min"],
-                           mask_obstacle_obs=self.env_kwargs["mask_obstacle_obs"])
+                           mask_obstacle_obs=self.env_kwargs["mask_obstacle_obs"], residual=self.residual)
         if self.stop_success is not None and res["success_rate"] >= self.stop_success:
             self.stop = True
         row = {"timesteps": self.num_timesteps, "wall_time": round(time.time() - self.t0, 1), **res}
@@ -121,6 +124,7 @@ def main():
     ap.add_argument("--mask-obstacle-obs", action="store_true", help="diagnostic: zero obstacle obs dims")
     ap.add_argument("--net", type=int, default=64, help="hidden units per layer (2 layers)")
     ap.add_argument("--ent-coef", type=float, default=0.0, help="PPO entropy coefficient")
+    ap.add_argument("--residual", action="store_true", help="learn a residual on top of the APF baseline (PPO)")
     ap.add_argument("--stop-success", type=float, default=None, help="stop once eval success reaches this")
     ap.add_argument("--tag", default="", help="suffix appended to the run directory name")
     args = ap.parse_args()
@@ -134,6 +138,7 @@ def main():
     venv = make_vec_env(GoalAviary, n_envs=n_envs, seed=args.seed, env_kwargs=env_kwargs,
                         monitor_dir=os.path.join(run_dir, "monitor"),
                         monitor_kwargs=dict(info_keywords=("is_success", "collision", "final_distance")),
+                        wrapper_class=ResidualAPF if args.residual else None,
                         vec_env_cls=SubprocVecEnv if n_envs > 1 else DummyVecEnv)
     policy_kwargs = dict(net_arch=[args.net, args.net])
     if args.algo == "ppo":
@@ -141,6 +146,9 @@ def main():
         model = PPO("MlpPolicy", venv, policy_kwargs=dict(log_std_init=args.log_std_init, **policy_kwargs),
                     seed=args.seed, device="cpu", gamma=args.gamma, ent_coef=args.ent_coef,
                     n_steps=args.n_steps or max(2048 // n_envs, 64), batch_size=args.batch_size, verbose=0)
+        if args.residual:   # zero residual at the start -> initial behaviour equals APF
+            torch.nn.init.zeros_(model.policy.action_net.weight)
+            torch.nn.init.zeros_(model.policy.action_net.bias)
     else:
         venv = VecNormalize(venv, norm_obs=True, norm_reward=False, clip_obs=10.0)
         model = SAC("MlpPolicy", venv, policy_kwargs=policy_kwargs, seed=args.seed, device="cpu", gamma=args.gamma,
@@ -148,12 +156,13 @@ def main():
 
     cb = EvalCSVCallback(run_dir, args.eval_freq, args.eval_episodes, env_kwargs, args.stage, total_steps=args.steps,
                          curriculum=args.curriculum, curriculum_frac=args.curriculum_frac,
-                         stop_success=args.stop_success)
+                         stop_success=args.stop_success, residual=args.residual)
     t0 = time.time()
     model.learn(total_timesteps=args.steps, callback=cb)
     dt = time.time() - t0
     model.save(os.path.join(run_dir, "last_model.zip"))
     venv.save(os.path.join(run_dir, "last_vecnormalize.pkl"))
+    shutil.copyfile(os.path.join(run_dir, "last_model.zip"), os.path.join(run_dir, "final_model.zip"))
     venv.close()
     print(f"[done] {model.num_timesteps} steps in {dt:.0f}s; training-only throughput "
           f"{model.num_timesteps / (dt - cb.eval_time):.0f} steps/s (n_envs={n_envs}, eval took {cb.eval_time:.0f}s) "
