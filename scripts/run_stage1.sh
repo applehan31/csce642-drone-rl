@@ -42,8 +42,8 @@ eval_one() {    # policy wind noise
   local name part; name=$(basename "$1"); part="results/stage1_parts/${name}_w$2_n$3.csv"
   if [ -f "$part" ]; then return; fi
   if $PY evaluate.py --policy "$1" --stage 1 --wind "$2" --noise "$3" --gust-hold $GUST_HOLD \
-        --episodes $EPISODES --tag "$TAG" --out "$part.tmp" > /dev/null 2>&1; then
-    mv "$part.tmp" "$part"; echo "[eval ] $name wind=$2 noise=$3: $(tail -1 "$part" | cut -d, -f8-10) (success,collision,timeout rates)"
+        --episodes $EPISODES --seed0 20000 --tag "$TAG" --out "$part.tmp" > /dev/null 2>&1; then
+    mv "$part.tmp" "$part"; echo "[eval ] $name wind=$2 noise=$3: $(tail -1 "$part" | cut -d, -f9-11) (success,collision,timeout rates)"
   else rm -f "$part.tmp"; echo "[FAIL ] eval $name wind=$2 noise=$3"; fi
 }
 

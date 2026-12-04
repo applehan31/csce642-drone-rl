@@ -16,7 +16,8 @@ import numpy as np
 from baselines import APF, PIDStraightLine, RandomPolicy, ResidualAPF
 from envs.goal_env import GoalAviary
 
-EVAL_SEED0 = 10_000  # episode i always uses seed EVAL_SEED0 + i
+EVAL_SEED0 = 10_000  # episode i uses seed EVAL_SEED0 + i; used for checkpoint selection during training
+FINAL_SEED0 = 20_000  # held-out seeds for the final evaluation tables (never used for checkpoint selection)
 CAUSES = ("success", "obstacle", "tilt", "ground", "out_of_volume", "timeout")
 
 
@@ -114,13 +115,14 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="results/eval.csv")
     ap.add_argument("--gui", action="store_true")
     ap.add_argument("--residual", action="store_true", help="policy was trained with train.py --residual")
+    ap.add_argument("--seed0", type=int, default=EVAL_SEED0, help="first evaluation seed (episode i uses seed0 + i)")
     ap.add_argument("--tag", default="", help="machine / run tag written to the CSV")
     args = ap.parse_args()
 
     res = run_episodes(make_policy(args.policy, args.which), args.episodes, args.wind, args.noise, args.stage,
-                       gui=args.gui, gust_hold=args.gust_hold, residual=args.residual)
+                       seed0=args.seed0, gui=args.gui, gust_hold=args.gust_hold, residual=args.residual)
     row = {"machine": args.tag, "policy": args.policy + ("+residual" if args.residual else ""), "stage": args.stage, "wind_sigma": args.wind, "gust_hold": args.gust_hold,
-           "obs_noise": args.noise, **res}
+           "obs_noise": args.noise, "eval_seed0": args.seed0, **res}
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     append_csv(args.out, row)
     print(row)
