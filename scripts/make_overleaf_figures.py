@@ -182,5 +182,6 @@ if __name__ == "__main__":
         success_vs_wind_stage1_v2("results/stage1_eval_v3.csv", "success_vs_wind_stage1_final", S1_FINAL, png=True); sys.exit()
     if not a.only_trajectory:
         learning_curves_stage1(); success_vs_wind_stage1_v2(); obs_encoding_ablation(); failure_causes_stage2()
+        success_vs_wind_stage1_v2("results/stage1_eval_v3.csv", "success_vs_wind_stage1_final", S1_FINAL, png=True)
     if not a.skip_trajectory:
         trajectory()

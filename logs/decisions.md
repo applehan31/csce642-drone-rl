@@ -96,3 +96,14 @@ because training starts in strong wind?
 - `overleaf_figures/success_vs_wind_stage1_final.pdf/.png`: six lines as requested, v3 data; the zip was rebuilt to include it.
 - The Stage 1 3D clip was re-rendered under the same file name with the (v) model of seed 1 (best held-out success at
   0.05 N: 84%); the earlier version (frame-stack model) is in git history (commit ce517e5).
+
+## Hand-in housekeeping — Dec 4, 15:30
+
+- **Removed as scratch:** `scripts/sac_fps.py`, `scripts/speed_trace.py` (one-off timing checks), `results/eval.csv` (ad hoc
+  early evaluations at wind levels not used in the report; a copy is in `backup_v1/`), the three early smoke-test runs under
+  `runs/archive/*smoke*`, `logs/sac_smoke.log`. `scripts/render_3d.py` is kept because `make_final_videos.sh` calls it.
+- **README install fix:** gym-pybullet-drones has no `v2.1.0` tag; the README now pins the commit actually installed
+  (dc23c5e, package version 2.1.0).
+- **`csce642_code.zip`** (not tracked in git): source, scripts, README, `logs/decisions.md`, `results/*.csv|tex|txt`, `figures/`,
+  `overleaf_figures/`, and from `runs/` only `eval.csv` and `config.json` (learning curves, settings). No checkpoints, videos,
+  `backup_v1/`, monitor logs or per-cell `*_parts/` files.

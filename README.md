@@ -3,7 +3,7 @@
 A Crazyflie flies from a random start to a random goal inside a 3 x 3 x 1 m volume while random gusts
 push it. We compare model-free RL (PPO, SAC from Stable-Baselines3) with classical baselines
 (straight-line PID, artificial potential field) on top of
-[gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones) v2.1.0.
+[gym-pybullet-drones](https://github.com/utiasDSL/gym-pybullet-drones) (package version 2.1.0).
 
 - **Stage 1** – no obstacles.
 - **Stage 2** – 3 vertical cylinders (radius 0.3 m) between start and goal.
@@ -14,9 +14,13 @@ push it. We compare model-free RL (PPO, SAC from Stable-Baselines3) with classic
 conda create -n drones python=3.10 -y
 conda activate drones
 git clone https://github.com/utiasDSL/gym-pybullet-drones.git ~/gym-pybullet-drones
-cd ~/gym-pybullet-drones && git checkout v2.1.0 && pip install -e .
-pip install stable-baselines3 pandas
+cd ~/gym-pybullet-drones && git checkout dc23c5e57ff9b0419b48d10e7e6c17b8c290c96b && pip install -e .
+pip install stable-baselines3 pandas scipy matplotlib
 ```
+
+The repository has no `v2.1.0` tag; the commit above (`main`, 2026-04-14, `version = "2.1.0"`) is the one all results
+were produced with. Tested with Python 3.10, stable-baselines3 2.8.0, torch 2.11, gymnasium 1.2.3, numpy 2.2, pandas 2.3,
+scipy 1.15, matplotlib 3.10, pybullet 3.2.7. The video scripts also need `ffmpeg` on the PATH.
 
 Then clone this repository and run everything from its root folder with the `drones` env active.
 
@@ -175,6 +179,32 @@ bash scripts/run_last2.sh                        # (vii)
 
 The last three contain fixed clock-time cutoffs from the original runs; set `CUTOFF` (and `TRAIN_END` for
 `run_last.sh` and `run_last2.sh`) to epoch seconds in the future, e.g. `CUTOFF=$(date -d "+12 hours" +%s) bash scripts/run_improve.sh`.
+
+## Which script produced what
+
+| Output | Script |
+|---|---|
+| `results/stage1_eval_yonghee.csv`, `results/stage1_train_curves_yonghee.csv` | `scripts/run_stage1.sh` (calls `train.py`, `evaluate.py`) |
+| `results/stage2_eval_final.csv` | `scripts/run_final.sh` |
+| `results/stage1_eval_v2.csv`, `results/stage2_eval_v2.csv` | `scripts/run_improve.sh` (earlier rows + (i)-(iv)) |
+| `results/stage1_eval_v3.csv` | `scripts/run_last.sh` (adds (v), (vi)) |
+| `results/stage2_eval_v3.csv` | `scripts/run_last2.sh` (adds (vii)) |
+| `results/tables.tex` (first set of methods) | `scripts/make_figures.py` |
+| `results/tables_v2.tex`, `.txt` | `scripts/make_figures_v2.py` |
+| `results/tables_v3.tex`, `.txt` (Stage 1, final) | `scripts/make_figures_v3.py` |
+| `results/tables_stage2_v3.tex`, `.txt` (Stage 2, final) | `scripts/make_tables_stage2_v3.py` |
+| `results/stage2_paired.csv`, `.tex` | `scripts/paired_stage2.py` |
+| `results/stage1_paired_pid_v2/v3.*`, `results/stage2_paired_v2/v3.*` | `scripts/paired_v2.py` |
+| `results/stage1_failure_causes_w0.05.csv`, `results/stage1_machine_comparison.csv` | `scripts/part_a_analysis.py` |
+| `figures/learning_curves_stage1/2`, `success_vs_wind_stage1/2`, `failure_causes_stage2`, `obs_encoding_ablation`, `trajectory_apf_vs_residual` | `scripts/make_figures.py` |
+| `figures/v2/*` | `scripts/make_figures_v2.py` |
+| `figures/v3/success_vs_wind_stage1_v3` | `scripts/make_figures_v3.py` |
+| `overleaf_figures/*.pdf` (single-column versions used in the report, incl. `success_vs_wind_stage1_final`) | `scripts/make_overleaf_figures.py` |
+| `videos/final/*`, `videos/final_v2/*` (top-down) | `scripts/make_video.py` via `scripts/make_final_videos.sh`, `scripts/make_videos_v2.sh` |
+| `videos/final_v3/*` (3D) | `scripts/render_3d_v3.py` |
+
+The learning-curve, ablation and trajectory figures read `runs/*/eval.csv` and trained checkpoints, so they need the
+run folders (checkpoints are not in git).
 
 ## Videos
 
