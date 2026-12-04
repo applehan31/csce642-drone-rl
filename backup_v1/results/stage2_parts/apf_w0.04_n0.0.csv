@@ -1,0 +1,2 @@
+machine,policy,stage,wind_sigma,gust_hold,obs_noise,eval_seed0,episodes,success_rate,collision_rate,timeout_rate,mean_time_to_goal,mean_final_distance,mean_return,n_obstacle,n_tilt,n_ground,n_out_of_volume,n_timeout
+yonghee,apf,2,0.04,30,0.0,20000,200,0.47,0.45,0.08,7.1581560283687935,0.7076826440918457,16.015752562868244,89,1,0,0,16

@@ -84,3 +84,13 @@ episode 3 (seed 20001): {'APF': ('success', '6.6s'), 'Residual PPO + APF': ('suc
 episode 4 (seed 20000): {'APF': ('obstacle', '2.5s'), 'Residual PPO + APF': ('obstacle', '2.5s')}
 saved videos/final/stage2_apf_vs_residual_wind0.05.mp4 (569 frames)
 saved videos/final/stage2_3d_residual.mp4: seed 20001, outcome success, 100 frames
+To https://github.com/applehan31/csce642-drone-rl.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/applehan31/csce642-drone-rl.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+12-04 03:32:26 committed; PUSH FAILED
+12-04 03:32:26 === follow-up finished ===

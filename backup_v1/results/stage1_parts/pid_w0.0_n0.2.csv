@@ -1,0 +1,2 @@
+machine,policy,stage,wind_sigma,gust_hold,obs_noise,eval_seed0,episodes,success_rate,collision_rate,timeout_rate,mean_time_to_goal,mean_final_distance,mean_return,n_obstacle,n_tilt,n_ground,n_out_of_volume,n_timeout
+yonghee,pid,1,0.0,30,0.2,20000,100,0.97,0.03,0.0,4.639175257731959,0.07587075986257215,32.03973307971623,0,3,0,0,0
