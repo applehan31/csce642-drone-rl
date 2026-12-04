@@ -88,6 +88,7 @@ class GoalAviary(VelocityAviary):
                  prox: float = 0.0,
                  lat_min: float = 0.0,
                  mask_obstacle_obs: bool = False,
+                 visuals: bool = False,
                  gui: bool = False,
                  pyb_freq: int = 240,
                  ctrl_freq: int = 30):
@@ -96,6 +97,7 @@ class GoalAviary(VelocityAviary):
         self.gust_hold = max(int(gust_hold), 1)  # gust resampled every gust_hold control steps (1 = i.i.d.)
         self.n_obstacles = int(n_obstacles)
         self.c1, self.c2, self.c3 = c1, c2, c3  # c3: speed penalty when within NEAR_GOAL of the goal
+        self.visuals = visuals   # create goal / cylinder visual shapes without the GUI (offscreen rendering)
         self.mask_obstacle_obs = mask_obstacle_obs   # diagnostic: zero the obstacle dims of the observation
         self.prox = prox        # proximity penalty coefficient (per step, within PROX_DIST of a cylinder surface)
         self.lat_min = lat_min  # cylinders sampled with |lateral offset| in [lat_min, lat_min + OBS_LATERAL];
@@ -144,7 +146,7 @@ class GoalAviary(VelocityAviary):
         self.ctrl[0].reset()
         obs, _ = super().reset(seed=None, options=options)  # seed=None keeps our RNG
         self.d_prev = float(np.linalg.norm(self.goal - self.pos[0]))
-        if self.GUI:
+        if self.GUI or self.visuals:
             vis = p.createVisualShape(p.GEOM_SPHERE, radius=GOAL_RADIUS,
                                       rgbaColor=[0, 1, 0, 0.5], physicsClientId=self.CLIENT)
             p.createMultiBody(baseVisualShapeIndex=vis, basePosition=self.goal.tolist(),
@@ -228,7 +230,7 @@ class GoalAviary(VelocityAviary):
             col = p.createCollisionShape(p.GEOM_CYLINDER, radius=OBS_RADIUS, height=OBS_HEIGHT,
                                          physicsClientId=self.CLIENT)
             vis = p.createVisualShape(p.GEOM_CYLINDER, radius=OBS_RADIUS, length=OBS_HEIGHT,
-                                      rgbaColor=[0.8, 0.2, 0.2, 0.8], physicsClientId=self.CLIENT) if self.GUI else -1
+                                      rgbaColor=[0.8, 0.2, 0.2, 0.8], physicsClientId=self.CLIENT) if (self.GUI or self.visuals) else -1
             p.createMultiBody(baseMass=0, baseCollisionShapeIndex=col, baseVisualShapeIndex=vis,
                               basePosition=[c[0], c[1], OBS_HEIGHT / 2], physicsClientId=self.CLIENT)
 

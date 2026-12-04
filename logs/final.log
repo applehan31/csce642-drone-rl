@@ -2,3 +2,17 @@
 12-03 19:35:14 block 1: waiting for Track A (runs/ppo_stage2_wind0.0_seed0_trackA)
 12-03 19:35:14 block 1: Track A finished: runs/ppo_stage2_wind0.0_seed0_trackA  best success=0.26
 12-03 19:35:14 block 1: Track A best eval row: 1200000,0.26,0.74,0.0  (timesteps,success,collision,timeout)
+To https://github.com/applehan31/csce642-drone-rl.git
+   28b0a00..539d384  main -> main
+12-03 19:35:15 block 1 done, committed and pushed
+12-03 19:35:15 block 2: train runs/ppo_stage2_wind0.05_seed0_res
+12-03 19:35:15 block 2: train runs/ppo_stage2_wind0.05_seed1_res
+12-03 19:52:50 block 2: done  runs/ppo_stage2_wind0.05_seed0_res  best success=0.52
+12-03 19:52:50 block 2: train runs/ppo_stage2_wind0.05_seed2_res
+12-03 19:53:03 block 2: done  runs/ppo_stage2_wind0.05_seed1_res  best success=0.48
+12-03 19:53:03 block 2: train runs/ppo_stage2_wind0.0_seed1_res
+12-03 20:08:49 block 2: done  runs/ppo_stage2_wind0.0_seed1_res  best success=0.82
+12-03 20:08:49 block 2: train runs/ppo_stage2_wind0.0_seed2_res
+12-03 20:09:04 block 2: done  runs/ppo_stage2_wind0.05_seed2_res  best success=0.48
+12-03 20:09:04 block 2: skip runs/ppo_stage2_wind0.0_seed0_res (already trained)
+12-03 20:21:16 block 2: done  runs/ppo_stage2_wind0.0_seed2_res  best success=0.86
