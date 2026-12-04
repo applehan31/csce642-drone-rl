@@ -142,3 +142,21 @@ pybullet build time: Jan 29 2025 23:16:28
 [INFO] dw_coeff_1 2267.180000, dw_coeff_2 0.160000, dw_coeff_3 -0.110000
 [figures] wrote figures/trajectory_apf_vs_residual.pdf / .png
 [figures] wrote results/tables.tex
+To https://github.com/applehan31/csce642-drone-rl.git
+   854c990..3664048  main -> main
+12-04 02:11:06 block 5 done, committed and pushed
+12-04 02:11:06 block 6: videos
+stage 1 video model: runs/ppo_stage1_wind0.05_seed0_gh30
+scanned 40 seeds: PPO success 6, PID success 29; learned-only wins 1, learned fails 34
+episode 1 (seed 20000): {'PID': ('timeout', '15.0s'), 'PPO': ('success', '9.1s')}
+episode 2 (seed 20003): {'PID': ('success', '3.0s'), 'PPO': ('success', '10.1s')}
+episode 3 (seed 20001): {'PID': ('success', '3.9s'), 'PPO': ('timeout', '15.0s')}
+episode 4 (seed 20002): {'PID': ('timeout', '15.0s'), 'PPO': ('timeout', '15.0s')}
+saved videos/final/stage1_pid_vs_ppo_wind0.05.mp4 (890 frames)
+scanned 40 seeds: Residual PPO + APF success 12, APF success 10; learned-only wins 5, learned fails 28
+episode 1 (seed 20005): {'APF': ('timeout', '15.0s'), 'Residual PPO + APF': ('success', '8.1s')}
+episode 2 (seed 20008): {'APF': ('obstacle', '2.3s'), 'Residual PPO + APF': ('success', '9.6s')}
+episode 3 (seed 20001): {'APF': ('success', '6.6s'), 'Residual PPO + APF': ('success', '6.6s')}
+episode 4 (seed 20000): {'APF': ('obstacle', '2.5s'), 'Residual PPO + APF': ('obstacle', '2.5s')}
+saved videos/final/stage2_apf_vs_residual_wind0.05.mp4 (569 frames)
+saved videos/final/stage2_3d_residual.mp4: seed 20001, outcome success, 100 frames
