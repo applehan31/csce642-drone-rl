@@ -20,7 +20,7 @@ plt.rcParams.update({"font.size": 8, "axes.titlesize": 8.5, "axes.labelsize": 8,
 
 
 def save(fig, name):
-    fig.savefig(f"{OUT}/{name}.pdf"); fig.savefig(f"{OUT}/_preview_{name}.png", dpi=200); plt.close(fig)
+    fig.savefig(f"{OUT}/{name}.pdf"); plt.close(fig)
     print(f"[overleaf] wrote {OUT}/{name}.pdf")
 
 
