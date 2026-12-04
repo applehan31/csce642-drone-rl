@@ -46,6 +46,7 @@ Then clone this repository and run everything from its root folder with the `dro
 | (vi) PPO, wind curriculum, long | as (i) | 4M steps |
 | Residual PPO+APF (Stage 2) | action = clip(APF + 0.5 x policy, -1, 1), last layer initialised to zero | fixed wind 0 or 0.05 N, 1M steps |
 | (iii) Residual PPO+APF, curriculum + frame stack | as above with the wind curriculum and 4 stacked observations | 1M steps |
+| (vii) Residual PPO+APF, curriculum | as (iii) without the frame stack | 1M steps |
 | (iv) Residual PPO+PID, curriculum + frame stack | action = clip(PID + 0.5 x policy, -1, 1), Stage 1 | 1M steps |
 | (v) Residual PPO+PID, curriculum | as (iv) without the frame stack | 1M steps |
 
@@ -55,7 +56,7 @@ evaluation seeds 10000+; every number below is from held-out seeds 20000+.
 ## Main results
 
 Success rate (%), observation noise 0; +- is the standard deviation over 3 seeds. The noise 0.2 tables are in
-`results/tables_v3.tex` (Stage 1) and `results/tables_v2.tex` (Stage 2).
+`results/tables_v3.tex` (Stage 1) and `results/tables_stage2_v3.tex` (Stage 2).
 
 **Stage 1** (100 held-out episodes)
 
@@ -88,12 +89,14 @@ With observation noise 0.2 it is worse than PID (16.7% vs 35% at 0.05 N). Pure P
 | Residual PPO+APF, trained at 0 N | 75.8 +- 2.7 | 47.3 +- 3.6 | 31.3 +- 1.3 | 11.2 +- 0.6 |
 | Residual PPO+APF, trained at 0.05 N | 74.2 +- 0.9 | 51.0 +- 1.8 | 32.2 +- 3.4 | 13.0 +- 3.6 |
 | (iii) Residual PPO+APF, curriculum + frame stack | 76.5 +- 1.2 | 49.2 +- 0.8 | 31.2 +- 1.4 | 9.8 +- 1.2 |
+| (vii) Residual PPO+APF, curriculum | 77.0 +- 2.3 | 46.3 +- 0.6 | 29.5 +- 1.6 | 11.8 +- 1.0 |
 
-The residual policies are a few points above APF at 0.04-0.05 N, but in the paired test only 4 of the 9 models are
-significantly better at 0.05 N, and none is better without wind (`results/stage2_paired_v2.csv`).
+The residual policies are a few points above APF at 0.05 N, but in the paired test only 4 of the 12 models are
+significantly better at 0.05 N, and none is better without wind (`results/stage2_paired_v2.csv`, and
+`results/stage2_paired_v3.csv` for (vii)). Unlike in Stage 1, removing the frame stack (vii) did not help.
 
-Result files: `results/stage1_eval_v3.csv`, `results/stage2_eval_v2.csv` (one row per policy, wind and noise level),
-`results/stage1_paired_pid_v3.csv`, `results/stage2_paired_v2.csv`, LaTeX tables `results/tables*.tex`.
+Result files: `results/stage1_eval_v3.csv`, `results/stage2_eval_v3.csv` (one row per policy, wind and noise level),
+`results/stage1_paired_pid_v3.csv`, `results/stage2_paired_v2.csv`, `results/stage2_paired_v3.csv`, LaTeX tables `results/tables*.tex`.
 `backup_v1/` and the git tag `v1-results` hold the results before the wind-curriculum experiments.
 
 ## Reproduce
@@ -125,6 +128,7 @@ python train.py --algo ppo --stage 2 --wind 0.05 --gust-hold 30 --seed <s> --ste
     --residual --prox 0.1 --log-std-init -1.5 --eval-episodes 50 --eval-freq 50000 --tag res
 python train.py --algo ppo --stage 2 --wind 0.05 --gust-hold 30 --seed <s> --steps 1000000 --n-envs 4 --wind-curriculum \
     --frame-stack 4 --residual --prox 0.1 --log-std-init -1.5 --eval-episodes 50 --eval-freq 50000 --tag apfres_wcfs
+# (vii): the same without --frame-stack 4, --tag apfres_wc
 ```
 
 With `--wind-curriculum`, `--wind 0.05` is only the wind used for checkpoint selection. The pure-PPO Stage 2 row comes
@@ -154,6 +158,7 @@ python scripts/paired_v2.py --stage 2 --baseline apf --episodes 200 --prefix res
 python scripts/make_figures.py          # figures/*.pdf, results/tables.tex (first set of methods)
 python scripts/make_figures_v2.py       # figures/v2/, results/tables_v2.tex
 python scripts/make_figures_v3.py       # figures/v3/, results/tables_v3.tex (Stage 1, all methods)
+python scripts/make_tables_stage2_v3.py # results/tables_stage2_v3.tex (Stage 2, all methods)
 python scripts/make_overleaf_figures.py # overleaf_figures/: single-column PDFs for the report
 ```
 
@@ -165,10 +170,11 @@ bash scripts/run_final.sh                        # Stage 2 residual-on-APF, eval
 bash scripts/run_followup.sh                     # PPO 2M runs, Stage 2 paired analysis
 bash scripts/run_improve.sh                      # (i)-(iv)
 bash scripts/run_last.sh                         # (v), (vi)
+bash scripts/run_last2.sh                        # (vii)
 ```
 
-The last two contain fixed clock-time cutoffs from the original runs; set `CUTOFF` (and `TRAIN_END` for
-`run_last.sh`) to epoch seconds in the future, e.g. `CUTOFF=$(date -d "+12 hours" +%s) bash scripts/run_improve.sh`.
+The last three contain fixed clock-time cutoffs from the original runs; set `CUTOFF` (and `TRAIN_END` for
+`run_last.sh` and `run_last2.sh`) to epoch seconds in the future, e.g. `CUTOFF=$(date -d "+12 hours" +%s) bash scripts/run_improve.sh`.
 
 ## Videos
 
