@@ -92,3 +92,8 @@ To https://github.com/applehan31/csce642-drone-rl.git
 12-03 20:45:52 block 3: eval ppo_stage2_wind0.05_seed2_res wind=0.05 noise=0.2 -> 0.21,0.735,0.055 (success,collision,timeout)
 12-03 20:45:52 block 3: eval ppo_stage2_wind0.05_seed2_res wind=0.04 noise=0.2 -> 0.34,0.605,0.055 (success,collision,timeout)
 12-03 20:45:52 block 3: wrote results/stage2_eval_final.csv (72 rows)
+To https://github.com/applehan31/csce642-drone-rl.git
+   dcd4875..a0da958  main -> main
+12-03 20:45:54 block 3 done, committed and pushed
+12-03 20:45:54 block 4: Stage 1 experiments (scripts/run_stage1.sh, output in logs/stage1_queue.log)
+12-04 02:10:58 block 4: === finished: results/stage1_eval_yonghee.csv (112 rows), results/stage1_train_curves_yonghee.csv ===

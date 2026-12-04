@@ -29,3 +29,16 @@ Written by the assistant while building `scripts/run_final.sh`. Each item is a c
 - Pure PPO on Stage 2 has a single seed and was trained without wind.
 - The residual models trained without wind are evaluated under wind they never saw.
 - Stage 1 models are selected on 20 evaluation episodes per checkpoint, which is noisy.
+
+## Follow-up queue (`scripts/run_followup.sh`)
+- Waits for `logs/final_all.done` (written by `run_final.sh`), then runs; log in `logs/followup.log`; one commit + push at the end.
+- **Stage 1 PPO, 2M steps:** wind 0.05, seeds 0-2, run dirs `runs/ppo_stage1_wind0.05_seed<s>_2M`, 8 envs, one run at a
+  time, all other settings as the 500k runs. Best checkpoints are evaluated on the same held-out grid (100 episodes,
+  seeds 20000+) and merged into `results/stage1_eval_yonghee.csv`; the `policy` column carries the run name (`..._2M`).
+  Figures and tables label Stage 1 models with their training length ("500k steps", "2M steps", SAC "1M steps").
+- **Paired analysis:** the final evaluation saved only totals, so `scripts/paired_stage2.py` re-runs APF and the six
+  residual models at noise 0 (200 episodes, seeds 20000+), saves per-episode outcomes to `results/stage2_episodes.csv`,
+  checks the success counts against `results/stage2_eval_final.csv`, and writes `results/stage2_paired.csv` / `.tex`.
+  Test: exact two-sided binomial McNemar on the discordant episodes, one test per (model, wind); no pooling across
+  seeds (the three seeds share episodes, so pooled counts would not be independent) and no multiple-comparison correction.
+- **Stage 1 video:** uses the wind-0.05 PPO model (500k or 2M) with the best held-out success at wind 0.05, noise 0.

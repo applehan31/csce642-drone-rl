@@ -47,8 +47,11 @@ def method_of(policy):
     name = os.path.basename(policy.replace("+residual", "").rstrip("/"))
     if name in ("pid", "apf", "random"):
         return {"pid": "PID", "apf": "APF", "random": "Random"}[name], {"pid": "PID", "apf": "APF", "random": "Random"}[name], None, None
-    m = re.match(r"(ppo|sac)_stage\d_wind([\d.]+)_seed(\d+)_?(.*)", name)
-    algo, wind, seed, tag = m.group(1), float(m.group(2)), int(m.group(3)), m.group(4)
+    m = re.match(r"(ppo|sac)_stage(\d)_wind([\d.]+)_seed(\d+)_?(.*)", name)
+    algo, stage, wind, seed, tag = m.group(1), int(m.group(2)), float(m.group(3)), int(m.group(4)), m.group(5)
+    if stage == 1:   # training length is part of the label: PPO 500k (default) or 2M (tag "2M"), SAC 1M
+        steps = "2M" if "2M" in tag else {"ppo": "500k", "sac": "1M"}[algo]
+        return algo.upper(), f"{algo.upper()} (trained at {wind:g} N, {steps} steps)", wind, seed
     if tag.startswith("res"):
         return "Residual", f"Residual PPO+APF (trained at {wind:g} N)", wind, seed
     if "trackA" in tag:
@@ -110,6 +113,8 @@ def fig_learning_stage1():
             c = curve(f"runs/{algo}_stage1_wind{w}_seed*_gh30/eval.csv")
             found |= c is not None
             plot_curve(ax, c, algo.upper(), algo.upper())
+        c = curve(f"runs/ppo_stage1_wind{w}_seed*_2M/eval.csv")   # follow-up: longer PPO training
+        plot_curve(ax, c, "PPO", "PPO, 2M-step runs", ls=":")
         ax.set_title(f"Stage 1, trained at wind {float(w):g} N"); ax.set_xlabel("environment steps (millions)")
         ax.set_ylim(0, 102); ax.legend(loc="lower right")
     axes[0].set_ylabel("eval success (%)")
@@ -145,8 +150,12 @@ def fig_success_vs_wind(path, stage):
     for ax, nz in zip(axes[0], noises):
         for label in ordered_labels(s):
             g = s[(s.label == label) & (s.noise == nz)].sort_values("wind")
+            if g.empty:
+                continue
             fam, tw = g["family"].iloc[0], g["train_wind"].iloc[0]
             ls = "--" if (tw == 0 and fam in ("PPO", "SAC", "Residual") and "pure" not in label) else "-"
+            if "2M steps" in label:
+                ls = ":"
             ax.errorbar(g["wind"], 100 * g["mean"], yerr=100 * np.array([g["lo"], g["hi"]]), fmt=MARK[fam] + ls,
                         color=COL[fam], capsize=2.5, elinewidth=1, label=label,
                         mfc=COL[fam] if ls == "-" else "white", mec="white" if ls == "-" else COL[fam],
@@ -157,7 +166,7 @@ def fig_success_vs_wind(path, stage):
     axes[0][0].set_ylabel("success rate (%)")
     axes[0][-1].legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
     fig.text(0.01, -0.04, "Error bars: std across seeds (learned methods with several seeds), binomial 95% CI otherwise. "
-             "Dashed = trained without wind.", fontsize=7, color=INK2)
+             "Dashed = trained without wind" + ("; dotted = PPO trained for 2M steps." if stage == 1 else "."), fontsize=7, color=INK2)
     save(fig, f"success_vs_wind_stage{stage}")
     return s
 
