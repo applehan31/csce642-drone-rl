@@ -1,0 +1,19 @@
+Stage 2, observation noise 0 (success %, 200 held-out episodes)
+                                                                           0        0.04        0.05       0.065
+PID                                                                     25.5        20.0        13.0         8.0
+APF                                                                     78.0        47.0        25.5         9.5
+PPO (pure, 1 seed, trained at 0 N)                                      23.5         6.5         2.5         0.5
+Residual PPO+APF (trained at 0 N, 1M)                             75.8 ± 2.7  47.3 ± 3.6  31.3 ± 1.3  11.2 ± 0.6
+Residual PPO+APF (trained at 0.05 N, 1M)                          74.2 ± 0.9  51.0 ± 1.8  32.2 ± 3.4  13.0 ± 3.6
+NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)    76.5 ± 1.2  49.2 ± 0.8  31.2 ± 1.4   9.8 ± 1.2
+NEW (vii) Residual PPO+APF, wind curriculum, no frame stack (1M)  77.0 ± 2.3  46.3 ± 0.6  29.5 ± 1.6  11.8 ± 1.0
+
+Stage 2, observation noise 0.2 (success %, 200 held-out episodes)
+                                                                           0        0.04        0.05      0.065
+PID                                                                     21.0         9.5         7.0        0.5
+APF                                                                     65.0        33.5        19.5        8.0
+PPO (pure, 1 seed, trained at 0 N)                                       4.5         0.5         1.0        0.0
+Residual PPO+APF (trained at 0 N, 1M)                             55.8 ± 1.6  31.5 ± 2.5  16.8 ± 2.4  3.2 ± 1.6
+Residual PPO+APF (trained at 0.05 N, 1M)                          57.8 ± 1.8  36.2 ± 2.1  19.8 ± 1.0  7.0 ± 0.4
+NEW (iii) Residual PPO+APF, wind curriculum + frame stack (1M)    61.3 ± 0.8  34.5 ± 0.7  20.7 ± 2.2  4.7 ± 0.6
+NEW (vii) Residual PPO+APF, wind curriculum, no frame stack (1M)  57.8 ± 1.7  34.0 ± 2.7  17.7 ± 1.6  8.0 ± 1.1

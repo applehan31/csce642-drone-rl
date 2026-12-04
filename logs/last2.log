@@ -1,0 +1,51 @@
+12-04 14:41:48 === last2 queue started (pid 90975) ===
+12-04 14:41:48 step 1: train (vii) S2 residual-APF curriculum, no stack seed 0 -> runs/ppo_stage2_wind0.05_seed0_apfres_wc (1000000 steps, n_envs=4)
+12-04 14:41:48 step 1: train (vii) S2 residual-APF curriculum, no stack seed 1 -> runs/ppo_stage2_wind0.05_seed1_apfres_wc (1000000 steps, n_envs=4)
+12-04 15:02:38 step 1: done  runs/ppo_stage2_wind0.05_seed0_apfres_wc  best success=0.42
+12-04 15:02:38 step 1: train (vii) S2 residual-APF curriculum, no stack seed 2 -> runs/ppo_stage2_wind0.05_seed2_apfres_wc (1000000 steps, n_envs=4)
+12-04 15:03:24 step 1: done  runs/ppo_stage2_wind0.05_seed1_apfres_wc  best success=0.42
+12-04 15:17:34 step 1: done  runs/ppo_stage2_wind0.05_seed2_apfres_wc  best success=0.50
+12-04 15:17:34 step 2: evaluating: runs/ppo_stage2_wind0.05_seed0_apfres_wc runs/ppo_stage2_wind0.05_seed1_apfres_wc runs/ppo_stage2_wind0.05_seed2_apfres_wc
+12-04 15:18:58 step 2: eval ppo_stage2_wind0.05_seed1_apfres_wc wind=0.0 noise=0.2 -> 0.595,0.405,0.0 (success,collision,timeout)
+12-04 15:18:59 step 2: eval ppo_stage2_wind0.05_seed0_apfres_wc wind=0.0 noise=0.2 -> 0.555,0.445,0.0 (success,collision,timeout)
+12-04 15:18:59 step 2: eval ppo_stage2_wind0.05_seed2_apfres_wc wind=0.0 noise=0.2 -> 0.585,0.415,0.0 (success,collision,timeout)
+12-04 15:19:04 step 2: eval ppo_stage2_wind0.05_seed2_apfres_wc wind=0.0 noise=0.0 -> 0.775,0.2,0.025 (success,collision,timeout)
+12-04 15:19:06 step 2: eval ppo_stage2_wind0.05_seed0_apfres_wc wind=0.0 noise=0.0 -> 0.74,0.235,0.025 (success,collision,timeout)
+12-04 15:19:07 step 2: eval ppo_stage2_wind0.05_seed1_apfres_wc wind=0.0 noise=0.0 -> 0.795,0.175,0.03 (success,collision,timeout)
+12-04 15:19:12 step 2: eval ppo_stage2_wind0.05_seed1_apfres_wc wind=0.04 noise=0.0 -> 0.47,0.485,0.045 (success,collision,timeout)
+12-04 15:19:15 step 2: eval ppo_stage2_wind0.05_seed0_apfres_wc wind=0.04 noise=0.0 -> 0.455,0.505,0.04 (success,collision,timeout)
+12-04 15:20:25 step 2: eval ppo_stage2_wind0.05_seed0_apfres_wc wind=0.04 noise=0.2 -> 0.31,0.645,0.045 (success,collision,timeout)
+12-04 15:20:27 step 2: eval ppo_stage2_wind0.05_seed1_apfres_wc wind=0.04 noise=0.2 -> 0.375,0.59,0.035 (success,collision,timeout)
+12-04 15:20:28 step 2: eval ppo_stage2_wind0.05_seed0_apfres_wc wind=0.05 noise=0.0 -> 0.275,0.665,0.06 (success,collision,timeout)
+12-04 15:20:29 step 2: eval ppo_stage2_wind0.05_seed1_apfres_wc wind=0.05 noise=0.0 -> 0.315,0.61,0.075 (success,collision,timeout)
+12-04 15:20:31 step 2: eval ppo_stage2_wind0.05_seed2_apfres_wc wind=0.04 noise=0.2 -> 0.335,0.625,0.04 (success,collision,timeout)
+12-04 15:20:31 step 2: eval ppo_stage2_wind0.05_seed2_apfres_wc wind=0.04 noise=0.0 -> 0.465,0.495,0.04 (success,collision,timeout)
+12-04 15:20:33 step 2: eval ppo_stage2_wind0.05_seed0_apfres_wc wind=0.05 noise=0.2 -> 0.155,0.78,0.065 (success,collision,timeout)
+12-04 15:20:37 step 2: eval ppo_stage2_wind0.05_seed2_apfres_wc wind=0.05 noise=0.0 -> 0.295,0.635,0.07 (success,collision,timeout)
+12-04 15:21:36 step 2: eval ppo_stage2_wind0.05_seed0_apfres_wc wind=0.065 noise=0.2 -> 0.075,0.91,0.015 (success,collision,timeout)
+12-04 15:21:43 step 2: eval ppo_stage2_wind0.05_seed1_apfres_wc wind=0.065 noise=0.2 -> 0.07,0.895,0.035 (success,collision,timeout)
+12-04 15:21:46 step 2: eval ppo_stage2_wind0.05_seed0_apfres_wc wind=0.065 noise=0.0 -> 0.105,0.835,0.06 (success,collision,timeout)
+12-04 15:21:47 step 2: eval ppo_stage2_wind0.05_seed1_apfres_wc wind=0.065 noise=0.0 -> 0.13,0.825,0.045 (success,collision,timeout)
+12-04 15:21:49 step 2: eval ppo_stage2_wind0.05_seed2_apfres_wc wind=0.065 noise=0.0 -> 0.12,0.82,0.06 (success,collision,timeout)
+12-04 15:21:51 step 2: eval ppo_stage2_wind0.05_seed2_apfres_wc wind=0.065 noise=0.2 -> 0.095,0.875,0.03 (success,collision,timeout)
+12-04 15:21:53 step 2: eval ppo_stage2_wind0.05_seed2_apfres_wc wind=0.05 noise=0.2 -> 0.18,0.75,0.07 (success,collision,timeout)
+12-04 15:21:53 step 2: eval ppo_stage2_wind0.05_seed1_apfres_wc wind=0.05 noise=0.2 -> 0.195,0.73,0.075 (success,collision,timeout)
+12-04 15:21:53 step 2: wrote results/stage2_eval_v3.csv (120 rows = 96 old + new)
+12-04 15:21:53 step 3: paired analysis vs APF (new models only; earlier models are in results/stage2_paired_v2.csv)
+[paired] consistency with results/stage2_eval_v3.csv: 0 of 16 cells differ (OK, identical)
+[paired] wrote results/stage2_paired_v3_episodes.csv, results/stage2_paired_v3.csv, results/stage2_paired_v3.tex
+                              model  seed  wind_sigma  apf_success  learned_success  apf_fail_learned_success  apf_success_learned_fail  mcnemar_exact_p
+ppo_stage2_wind0.05_seed0_apfres_wc     0       0.000          156              148                         8                        16          0.15159
+ppo_stage2_wind0.05_seed0_apfres_wc     0       0.040           94               91                        16                        19          0.73588
+ppo_stage2_wind0.05_seed0_apfres_wc     0       0.050           51               55                        23                        19          0.64397
+ppo_stage2_wind0.05_seed0_apfres_wc     0       0.065           19               21                         9                         7          0.80362
+ppo_stage2_wind0.05_seed1_apfres_wc     1       0.000          156              159                         8                         5          0.58105
+ppo_stage2_wind0.05_seed1_apfres_wc     1       0.040           94               94                        15                        15          1.00000
+ppo_stage2_wind0.05_seed1_apfres_wc     1       0.050           51               63                        23                        11          0.05761
+ppo_stage2_wind0.05_seed1_apfres_wc     1       0.065           19               26                        12                         5          0.14346
+ppo_stage2_wind0.05_seed2_apfres_wc     2       0.000          156              155                         6                         7          1.00000
+ppo_stage2_wind0.05_seed2_apfres_wc     2       0.040           94               93                        17                        18          1.00000
+ppo_stage2_wind0.05_seed2_apfres_wc     2       0.050           51               59                        25                        17          0.27996
+ppo_stage2_wind0.05_seed2_apfres_wc     2       0.065           19               24                        11                         6          0.33231
+12-04 15:24:27 step 4: Stage 2 v3 tables
+[tables] wrote results/tables_stage2_v3.tex and .txt
